@@ -19,6 +19,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Optional;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.hibernate.exception.ConstraintViolationException;
+
 /**
  * Service responsable de la gestion des utilisateurs
  * de la plateforme de préinscription.
@@ -155,11 +158,44 @@ public class UtilisateurService {
         // 9. Activation du nouveau compte.
         utilisateur.setActif(true);
 
-        // 10. Enregistrement dans la base de données.
-        // saveAndFlush force la synchronisation avec la BDD.
-        // L'identifiant et la date de création sont
-        // gérés automatiquement par JPA et notre entité.
-        return utilisateurRepository.saveAndFlush(utilisateur);
+        
+        // 10. Enregistrement sécurisé dans la base de données.
+        //
+        // Même après la vérification de l'adresse email,
+        // une autre inscription peut avoir lieu simultanément.
+        //
+        // La contrainte UNIQUE de la base constitue donc
+        // notre dernière protection contre les doublons.
+
+        try {
+
+            // Force l'exécution de l'insertion SQL afin
+            // de détecter immédiatement une éventuelle
+            // violation de contrainte.
+            return utilisateurRepository.saveAndFlush(
+                utilisateur
+            );
+
+        } catch (DataIntegrityViolationException exception) {
+
+            // Vérifie que l'erreur concerne précisément
+            // la contrainte d'unicité de l'adresse email.
+            if (estViolationUniciteEmail(exception)) {
+
+                // Transforme l'erreur technique en une
+                // exception métier compréhensible par A2.
+                throw new EmailDejaUtiliseException(
+                    "Cette adresse email est déjà utilisée.",
+                    exception
+                );
+            }
+
+            // Si l'erreur concerne une autre contrainte,
+            // elle ne doit pas être présentée comme
+            // un problème d'adresse email.
+            throw exception;
+        }
+
     }
 
 
@@ -227,6 +263,72 @@ public class UtilisateurService {
      * @param email adresse email à normaliser
      * @return adresse email normalisée
      */
+
+
+
+    /**
+     * Détermine si une exception de persistance provient
+     * de la contrainte d'unicité de l'adresse email.
+     *
+     * Les exceptions Spring peuvent encapsuler plusieurs
+     * exceptions techniques provenant de Hibernate
+     * et du pilote JDBC.
+     *
+     * Cette méthode parcourt les causes successives
+     * afin d'identifier la contrainte concernée.
+     *
+     * @param exception exception de persistance rencontrée
+     * @return true si la contrainte email est concernée,
+     *         false dans le cas contraire
+     */
+    private boolean estViolationUniciteEmail(
+            Throwable exception) {
+
+        Throwable cause = exception;
+
+        // Parcours des différentes causes de l'exception.
+        while (cause != null) {
+
+            // Vérifie si la cause est une violation
+            // de contrainte provenant de Hibernate.
+            if (cause instanceof ConstraintViolationException violation) {
+
+                // Récupération du nom de la contrainte SQL.
+                String nomContrainte =
+                    violation.getConstraintName();
+
+                if (nomContrainte != null) {
+
+                    // Normalisation pour tenir compte
+                    // des différences de casse et de
+                    // présentation entre les pilotes JDBC.
+                    String nomNormalise = nomContrainte
+                        .toLowerCase(Locale.ROOT)
+                        .replace("\"", "")
+                        .replace("`", "");
+
+                    if (nomNormalise.matches(
+                            ".*\\buk_utilisateurs_email\\b.*"
+                        )
+                        || nomNormalise.matches(
+                            ".*\\buk_utilisateurs_email_index_[a-z0-9]+\\b.*"
+                        )) {
+
+                        return true;
+                    }
+                }
+            }
+
+            // Passage à la cause suivante.
+            cause = cause.getCause();
+        }
+
+        // Aucune violation de la contrainte email
+        // n'a été identifiée.
+        return false;
+    }
+
+
     private String normaliserEmail(String email) {
 
         return email.strip().toLowerCase(Locale.ROOT);

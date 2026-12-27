@@ -6,7 +6,15 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "utilisateurs")
+@Table(
+    name = "utilisateurs",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_utilisateurs_email",
+            columnNames = "email"
+        )
+    }
+)
 public class Utilisateur {
 
     @Id
@@ -19,7 +27,17 @@ public class Utilisateur {
     @Column(nullable = false, length = 100)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 254)
+    /**
+     * Adresse email unique permettant d'identifier
+     * un utilisateur lors de son authentification.
+     *
+     * L'unicité est garantie par la contrainte
+     * uk_utilisateurs_email définie sur la table.
+     *
+     * Cette contrainte protège également la base
+     * contre les inscriptions concurrentes.
+     */
+    @Column(nullable = false, length = 254)
     private String email;
 
     @Column(nullable = false, length = 255)
