@@ -27,6 +27,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.any;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.hibernate.exception.ConstraintViolationException;
+import java.sql.SQLException;
+
 /**
  * Tests unitaires du service de gestion des utilisateurs.
  *
@@ -430,4 +434,174 @@ class UtilisateurServiceTest {
         // Un mauvais mot de passe doit être refusé.
         assertFalse(encodeur.matches("Incorrect123", hash));
     }
+
+
+    /**
+     * Vérifie que le service transforme une violation
+     * de la contrainte d'unicité de l'email en une
+     * exception métier.
+     *
+     * Ce test simule une inscription concurrente :
+     * l'email semble disponible lors de la vérification,
+     * mais devient indisponible au moment de l'insertion.
+     */
+    @Test
+    @DisplayName("Gestion d'un doublon lors de l'insertion")
+    void refuserDoublonLorsInsertion() {
+
+        // 1. L'adresse email semble encore disponible.
+        when(utilisateurRepository.existsByEmail(
+                dto.getEmail()))
+            .thenReturn(false);
+
+        // 2. Simulation du hachage du mot de passe.
+        when(passwordEncoder.encode(dto.getMotDePasse()))
+            .thenReturn("mot-de-passe-hache");
+
+        // 3. Simulation d'une violation SQL d'unicité.
+        ConstraintViolationException violation =
+            new ConstraintViolationException(
+                "Violation de la contrainte UNIQUE",
+                new SQLException("Duplicate email", "23505"),
+                "uk_utilisateurs_email"
+            );
+
+        // 4. Spring encapsule l'exception Hibernate.
+        DataIntegrityViolationException exception =
+            new DataIntegrityViolationException(
+                "Erreur d'intégrité",
+                violation
+            );
+
+        // 5. Simulation de l'échec de l'insertion.
+        when(utilisateurRepository.saveAndFlush(
+                any(Utilisateur.class)))
+            .thenThrow(exception);
+
+        // 6. Vérification de l'exception métier obtenue.
+        EmailDejaUtiliseException resultat = assertThrows(
+            EmailDejaUtiliseException.class,
+            () -> utilisateurService.inscrire(dto)
+        );
+
+        // 7. Vérification du message destiné au candidat.
+        assertEquals(
+            "Cette adresse email est déjà utilisée.",
+            resultat.getMessage()
+        );
+
+        // 8. Vérification de la conservation de la cause.
+        assertSame(exception, resultat.getCause());
+    }
+
+
+    // =====================================================
+    // TEST 12 : RECONNAISSANCE DE LA CONTRAINTE H2
+    // =====================================================
+
+    /**
+     * Vérifie que le service reconnaît une variante
+     * du nom de la contrainte d'unicité générée par H2.
+     *
+     * H2 peut ajouter un suffixe au nom de la contrainte
+     * lors de la création de son index.
+     */
+    @Test
+    @DisplayName("Reconnaissance de la contrainte H2")
+    void reconnaitreContrainteH2() {
+
+        // 1. Simulation d'une adresse email disponible.
+        when(utilisateurRepository.existsByEmail(
+                dto.getEmail()))
+            .thenReturn(false);
+
+        // 2. Simulation du hachage du mot de passe.
+        when(passwordEncoder.encode(dto.getMotDePasse()))
+            .thenReturn("mot-de-passe-hache");
+
+        // 3. Simulation d'une violation de contrainte H2.
+        ConstraintViolationException violation =
+            new ConstraintViolationException(
+                "Violation de contrainte",
+                new SQLException("Duplicate email", "23505"),
+                "PUBLIC.UK_UTILISATEURS_EMAIL_INDEX_7"
+            );
+
+        // 4. Encapsulation de l'exception Hibernate.
+        DataIntegrityViolationException exception =
+            new DataIntegrityViolationException(
+                "Erreur d'intégrité",
+                violation
+            );
+
+        // 5. Simulation de l'échec de l'enregistrement.
+        when(utilisateurRepository.saveAndFlush(
+                any(Utilisateur.class)))
+            .thenThrow(exception);
+
+        // 6. Vérification de l'exception métier.
+        assertThrows(
+            EmailDejaUtiliseException.class,
+            () -> utilisateurService.inscrire(dto)
+        );
+    }
+
+
+    // =====================================================
+    // TEST 13 : CONSERVATION DES AUTRES ERREURS SQL
+    // =====================================================
+
+    /**
+     * Vérifie qu'une violation de contrainte sans rapport
+     * avec l'adresse email conserve son exception initiale.
+     *
+     * Cela évite de masquer les véritables problèmes
+     * de persistance derrière une erreur de doublon.
+     */
+    @Test
+    @DisplayName("Conservation des autres erreurs SQL")
+    void conserverAutreErreurIntegrite() {
+
+        // 1. Simulation d'une adresse email disponible.
+        when(utilisateurRepository.existsByEmail(
+                dto.getEmail()))
+            .thenReturn(false);
+
+        // 2. Simulation du hachage du mot de passe.
+        when(passwordEncoder.encode(dto.getMotDePasse()))
+            .thenReturn("mot-de-passe-hache");
+
+        // 3. Simulation d'une autre violation SQL.
+        ConstraintViolationException violation =
+            new ConstraintViolationException(
+                "Violation d'une autre contrainte",
+                new SQLException("Constraint violation"),
+                "autre_contrainte"
+            );
+
+        // 4. Encapsulation de l'exception technique.
+        DataIntegrityViolationException exception =
+            new DataIntegrityViolationException(
+                "Erreur d'intégrité",
+                violation
+            );
+
+        // 5. Simulation de l'échec de la persistance.
+        when(utilisateurRepository.saveAndFlush(
+                any(Utilisateur.class)))
+            .thenThrow(exception);
+
+        // 6. Récupération de l'exception déclenchée.
+        DataIntegrityViolationException resultat =
+            assertThrows(
+                DataIntegrityViolationException.class,
+                () -> utilisateurService.inscrire(dto)
+            );
+
+        // 7. Vérification que l'exception initiale
+        // n'a pas été remplacée par une autre exception.
+        assertSame(exception, resultat);
+    }
+
+
 }
