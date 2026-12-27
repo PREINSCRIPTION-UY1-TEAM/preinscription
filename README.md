@@ -202,9 +202,13 @@ preinscription/
 │       ├── java/com/universite/preinscription/
 │       │   ├── controller/
 │       │   ├── service/
+│       │   │   └── UtilisateurServiceTest.java
 │       │   ├── repository/
 │       │   ├── security/
+│       │   ├── PreinscriptionApplicationTests.java
 │       │   └── integration/
+│       │       ├── InscriptionIntegrationTest.java
+│       │       └── InscriptionConcurrenteTest.java
 │       │
 │       └── resources/
 │           └── application.properties
@@ -297,6 +301,7 @@ pourra être ajoutée après validation des exigences.
 - [x] Hachage des mots de passe avec BCrypt (A1)
 - [x] Tests unitaires du service utilisateur (A1)
 - [x] Tests d'intégration H2 (A1)
+- [x] Protection contre les inscriptions concurrentes (A1)
 - [ ] Revue et fusion du travail A1
 - [ ] Intégration de l'authentification (A2)
 - [ ] Gestion des campagnes (B1)
@@ -330,6 +335,7 @@ pourra être ajoutée après validation des exigences.
 - Activation du compte.
 - Recherche des utilisateurs.
 - Gestion des exceptions métier.
+- Protection contre les inscriptions concurrentes.
 
 ### Fichiers principaux
 
@@ -382,6 +388,8 @@ flowchart TD
     H["Attribution du rôle CANDIDAT"]
     I[("Enregistrement en BDD")]
     J["Compte créé"]
+    K{"Résultat de l’insertion"}
+    L["Autre erreur de persistance"]
 
     A --> B
     B --> C
@@ -392,8 +400,29 @@ flowchart TD
     F -- Oui --> G
     G --> H
     H --> I
-    I --> J
+    I --> K
+    K -- Doublon email --> E
+    K -- Succès --> J
+    K -- Autre erreur --> L
 ```
+
+### Protection contre les inscriptions concurrentes
+
+Le service utilisateur dispose de deux niveaux de protection :
+
+- Vérification préalable de l'existence de l'adresse email.
+- Contrainte SQL UNIQUE nommée `uk_utilisateurs_email`.
+
+Lorsque deux inscriptions utilisent simultanément la même adresse
+email, la contrainte SQL empêche la création de deux comptes.
+
+La violation de cette contrainte est transformée en une exception
+métier `EmailDejaUtiliseException`, dont la cause technique est conservée.
+Les autres erreurs de persistance ne sont pas masquées.
+
+Cette protection a été validée avec H2 par un test d'intégration
+utilisant deux threads et deux transactions indépendantes.
+La validation sur une instance MySQL réelle reste à effectuer.
 
 ### Contrat d'intégration avec le Squad A2
 
@@ -589,12 +618,13 @@ Dernière validation locale : 27 décembre 2026.
 | Classe de test | Tests réussis |
 |---|---:|
 | PreinscriptionApplicationTests | 1/1 |
-| UtilisateurServiceTest | 10/10 |
+| UtilisateurServiceTest | 13/13 |
 | InscriptionIntegrationTest | 5/5 |
-| **Total** | **16/16** |
+| InscriptionConcurrenteTest | 1/1 |
+| **Total** | **20/20** |
 
 ```text
-Tests run: 16
+Tests run: 20
 Failures: 0
 Errors: 0
 Skipped: 0
@@ -612,9 +642,12 @@ Les tests vérifient notamment :
 - La recherche des utilisateurs.
 - La persistance réelle dans H2.
 - La validation des contraintes du DTO.
+- La reconnaissance des violations de la contrainte email.
+- La conservation des autres erreurs de persistance.
+- Le refus d'une inscription concurrente avec le même email.
 
-Les inscriptions concurrentes, MySQL et
-l'authentification complète restent à vérifier.
+La vérification complète avec `clean verify` a réussi et le fichier JAR
+a été généré. MySQL et l'authentification complète restent à vérifier.
 
 ---
 
