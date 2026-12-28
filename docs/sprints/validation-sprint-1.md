@@ -1,12 +1,14 @@
-# Checklist de Validation Sprint 1 - Squad E
+# Validation Sprint 1 - Squad E
 
-## Controle des Pull Requests
-- [ ] Travail sur une branche individuelle (pas sur main)
-- [ ] Aucun mot de passe, token ou donnee sensible dans le commit
-- [ ] Messages de commit respectant la convention (feat, fix, docs, test, etc.)
-- [ ] Workflow GitHub Actions vert
+## Resultats des verifications deja effectuees
+- [x] Branche de travail isolee (docs/US-conception) sans commit direct sur main.
+- [x] Aucun secret, token ou mot de passe detecte dans le diff de la PR #7.
+- [x] Convention de commit respectee (docs: ...).
+- [x] Absence de conflit de fusion avec main (PR #7).
+- [x] Workflow GitHub Actions (Preinscription CI) : vert sur la PR #7.
+- [ ] Relecture croisee par un pair / membre du Squad E avant merge.
 
-## Verification fonctionnelle et technique
-- [ ] Tests unitaires et d'integration presents et passes
-- [ ] Documentation mise a jour si des classes ou regles changent
-- [ ] Verification H2 OK, validation MySQL planifiee
+## Resultats des tests et de la compilation
+- Compilation et CI : workflow Preinscription CI passe au vert sur PR #7 (execution locale non lancee sur Termux, environnement limite a Git/docs).
+- Tests unitaires et integration A1 (reference README, 27 decembre 2026) : 20/20 passes sur H2 (PreinscriptionApplicationTests 1/1, UtilisateurServiceTest 13/13, InscriptionIntegrationTest 5/5, InscriptionConcurrenteTest 1/1).
+- Tests C1 / MySQL reel : non verifies dans cette revue ; a completer avec le log de la derniere execution CI.
