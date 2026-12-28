@@ -1,0 +1,265 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord | Administration</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>PRE<span>INSCRIPTION</span></h2>
+            <p>Administration</p>
+        </div>
+
+        <nav>
+            <a href="#" class="active">▦ Tableau de bord</a>
+            <a href="#">👥 Candidats</a>
+            <a href="#">📁 Dossiers</a>
+            <a href="#">📄 Documents</a>
+            <a href="#">⚙ Paramètres</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">↪ Déconnexion</a>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace d'administration.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrateur</strong>
+                    <small>Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h2>Bienvenue, Administrateur 👋</h2>
+            <p>Voici un aperçu de la plateforme de préinscription universitaire.</p>
+        </section>
+
+        <!-- Statistics cards -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <p>Total candidats</p>
+                <h2>0</h2>
+                <small>Inscriptions enregistrées</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📁</div>
+                <p>Dossiers en attente</p>
+                <h2>0</h2>
+                <small>À examiner</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Dossiers validés</p>
+                <h2>0</h2>
+                <small>Validations effectuées</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <p>Dossiers rejetés</p>
+                <h2>0</h2>
+                <small>Rejets enregistrés</small>
+            </div>
+
+        </section>
+
+        <!-- Candidates -->
+        <section class="content-card candidates-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Gestion des candidats</h2>
+                    <p>Consultez les dernières préinscriptions.</p>
+                    <span class="candidate-count" id="candidateCount">
+                        3 candidats affichés
+                    </span>
+                </div>
+
+                <a href="#">Voir tous les candidats</a>
+            </div>
+
+            <!-- Search and filter -->
+            <div class="table-controls">
+                <input
+                    type="text"
+                    id="candidateSearch"
+                    placeholder="Rechercher un candidat...">
+
+                <select id="statusFilter">
+                    <option value="">Tous les statuts</option>
+                    <option value="pending">En attente</option>
+                    <option value="approved">Validé</option>
+                    <option value="rejected">Rejeté</option>
+                </select>
+            </div>
+
+            <!-- Candidates table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom du candidat</th>
+                            <th>Email</th>
+                            <th>Date de préinscription</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Jean Dupont</td>
+                            <td>jean@example.com</td>
+                            <td>28/12/2026</td>
+                            <td><span class="status pending">En attente</span></td>
+                            <td><a href="#" class="view-link">Voir</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>Marie Bernard</td>
+                            <td>marie@example.com</td>
+                            <td>27/12/2026</td>
+                            <td><span class="status approved">Validé</span></td>
+                            <td><a href="#" class="view-link">Voir</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>Paul Martin</td>
+                            <td>paul@example.com</td>
+                            <td>26/12/2026</td>
+                            <td><span class="status rejected">Rejeté</span></td>
+                            <td><a href="#" class="view-link">Voir</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Statistics chart -->
+        <section class="content-card chart-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Statistiques des préinscriptions</h2>
+                    <p>Évolution mensuelle des préinscriptions.</p>
+                </div>
+            </div>
+
+            <div class="chart">
+                <div class="chart-bars">
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 35%;"></div>
+                        <span>Jan</span>
+                    </div>
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 55%;"></div>
+                        <span>Fév</span>
+                    </div>
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 45%;"></div>
+                        <span>Mar</span>
+                    </div>
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 75%;"></div>
+                        <span>Avr</span>
+                    </div>
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 60%;"></div>
+                        <span>Mai</span>
+                    </div>
+
+                    <div class="bar-group">
+                        <div class="bar" style="height: 90%;"></div>
+                        <span>Juin</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent activities -->
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Activités récentes</h2>
+                    <p>Suivi des dernières opérations sur la plateforme.</p>
+                </div>
+                <a href="#">Voir tout</a>
+            </div>
+
+            <div class="empty-state">
+                <div>📋</div>
+                <h3>Aucune activité récente</h3>
+                <p>Les nouvelles activités apparaîtront ici.</p>
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="content-card notification-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Notifications</h2>
+                    <p>Informations importantes pour l'administration.</p>
+                </div>
+            </div>
+
+            <div class="notification-item">
+                <div class="notification-icon orange">!</div>
+                <div>
+                    <strong>Dossiers en attente</strong>
+                    <p>Certains dossiers nécessitent une vérification.</p>
+                </div>
+            </div>
+
+            <div class="notification-item">
+                <div class="notification-icon blue">i</div>
+                <div>
+                    <strong>Suivi des inscriptions</strong>
+                    <p>Consultez régulièrement les nouvelles préinscriptions.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+</html>
+```
