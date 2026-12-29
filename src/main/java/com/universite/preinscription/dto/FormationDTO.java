@@ -2,6 +2,7 @@ package com.universite.preinscription.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 
 public class FormationDTO {
 
@@ -9,6 +10,10 @@ public class FormationDTO {
 
     @NotBlank(message = "Le code est obligatoire")
     @Size(max = 20, message = "Le code ne doit pas dépasser 20 caractères")
+    @Pattern(
+        regexp = "[a-zA-Z0-9_-]+",
+        message = "Le code doit contenir uniquement des lettres, chiffres, tirets ou underscores"
+    )
     private String code;
 
     @NotBlank(message = "Le nom est obligatoire")

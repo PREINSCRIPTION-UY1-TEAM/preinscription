@@ -83,12 +83,15 @@ public class SecurityConfig {
                 .requestMatchers("/deconnexion").authenticated()
 
                 // B2 : gestion des formations
+
+                .requestMatchers(HttpMethod.GET, "/api/formations/toutes")
+                    .hasRole("ADMIN")
+
                 .requestMatchers(HttpMethod.GET, "/api/formations/**")
                     .hasAnyRole("ADMIN", "CANDIDAT")
 
                 .requestMatchers("/api/formations/**")
                     .hasRole("ADMIN")
-
                 // Protection des espaces utilisateurs
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/candidat/**").hasRole("CANDIDAT")
