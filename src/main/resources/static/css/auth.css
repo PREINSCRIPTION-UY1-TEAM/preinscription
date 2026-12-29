@@ -1,0 +1,294 @@
+/* =====================================
+   CONFIGURATION GENERALE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f3f8;
+    color: #29243a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+
+/* =====================================
+   CONTENEUR PRINCIPAL
+===================================== */
+
+.auth-container {
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    background: #ffffff;
+    padding: 42px 45px;
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(40, 25, 70, 0.08);
+}
+
+
+/* =====================================
+   LOGO
+===================================== */
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #39215f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 35px;
+}
+
+.logo-symbol {
+    width: 46px;
+    height: 46px;
+    background: #542d82;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+/* =====================================
+   TITRE
+===================================== */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    color: #9366b5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.form-heading h1 {
+    font-size: 28px;
+    color: #35204f;
+    margin: 12px 0;
+}
+
+.form-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777184;
+}
+
+
+/* =====================================
+   FORMULAIRE
+===================================== */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #40364f;
+}
+
+.form-group input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #ded9e7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #35204f;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #aaa4b5;
+}
+
+.form-group input:focus {
+    border-color: #7545a3;
+    box-shadow: 0 0 0 3px rgba(117, 69, 163, 0.10);
+}
+
+
+/* =====================================
+   ERREURS
+===================================== */
+
+.field-error {
+    color: #d73545;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.form-global-error {
+    background: #fff0f0;
+    border: 1px solid #f2caca;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   BOUTON
+===================================== */
+
+.submit-button {
+    width: 100%;
+    height: 49px;
+    background: #542d82;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.25s ease;
+}
+
+.submit-button:hover {
+    background: #3f2065;
+    transform: translateY(-1px);
+}
+
+.submit-button span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+
+/* =====================================
+   LIENS
+===================================== */
+
+.auth-alternative {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777184;
+}
+
+.auth-alternative a,
+.form-legal a {
+    color: #684094;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-alternative a:hover,
+.form-legal a:hover {
+    text-decoration: underline;
+}
+
+.form-legal {
+    text-align: center;
+    font-size: 11px;
+    color: #9993a3;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #786b89;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #542d82;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    body.auth-page {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .auth-form-wrapper {
+        padding: 30px 22px;
+        border-radius: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+
+    .auth-logo {
+        font-size: 11px;
+    }
+}
+
+/* Champs obligatoires */
+
+.required {
+    color: #dc3545;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+/* =====================================
+   MESSAGE DE SUCCES
+===================================== */
+
+.form-success {
+    background: #eaf8ef;
+    border: 1px solid #b9e5c8;
+    color: #237443;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}

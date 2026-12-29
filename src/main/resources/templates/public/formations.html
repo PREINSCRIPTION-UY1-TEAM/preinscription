@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formations | Faculté des Sciences</title>
+
+    <meta name="description"
+          content="Découvrez les informations relatives aux formations de la Faculté des Sciences.">
+
+    <link rel="stylesheet" th:href="@{/css/public.css}">
+</head>
+
+<body class="public-inner-page">
+
+<!-- BARRE SUPERIEURE -->
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>Excellence • Science • Innovation</span>
+        <span>Plateforme de préinscription</span>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="container navbar">
+
+        <a th:href="@{/}" class="logo">
+            <span class="logo-symbol">UY1</span>
+
+            <span class="logo-text">
+                <strong>FACULTÉ DES SCIENCES</strong>
+                <small>Université de Yaoundé I</small>
+            </span>
+        </a>
+
+        <nav class="navigation">
+            <a th:href="@{/}">Accueil</a>
+            <a th:href="@{/a-propos}">À propos</a>
+            <a th:href="@{/formations}" class="active">Formations</a>
+            <a th:href="@{/conditions}">Conditions</a>
+            <a th:href="@{/faq}">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a th:href="@{/connexion}" class="btn btn-outline">
+                Connexion
+            </a>
+
+            <a th:href="@{/inscription}" class="btn btn-primary">
+                S'inscrire
+            </a>
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- PRESENTATION -->
+    <section class="introduction">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-label">LES FORMATIONS</span>
+
+                <h2>Choisissez votre orientation académique</h2>
+
+                <p>
+                    La Faculté des Sciences propose des parcours
+                    de formation dans différents domaines scientifiques.
+                    Les informations détaillées sur les formations
+                    ouvertes à la préinscription seront présentées
+                    dans cet espace.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATALOGUE -->
+    <section class="steps-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-label">CATALOGUE</span>
+
+                <h2>Les formations disponibles</h2>
+
+                <p>
+                    Consultez les informations officielles relatives
+                    aux formations ouvertes pour la campagne concernée.
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Domaines de formation</h3>
+
+                    <p>
+                        Découvrez les différents domaines
+                        scientifiques et les parcours associés.
+                    </p>
+
+                </article>
+
+                <article class="step-card">
+
+                    <span class="step-number">02</span>
+
+                    <h3>Informations académiques</h3>
+
+                    <p>
+                        Consultez les descriptions et les informations
+                        relatives à chaque formation.
+                    </p>
+
+                </article>
+
+                <article class="step-card">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Choix de formation</h3>
+
+                    <p>
+                        Le choix de votre formation s'effectuera
+                        depuis votre espace candidat, selon
+                        les possibilités de la campagne.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+    <section class="information-section">
+
+        <div class="container information-content">
+
+            <div>
+
+                <span class="section-label">À RETENIR</span>
+
+                <h2>Avant de choisir une formation</h2>
+
+                <p>
+                    Les formations effectivement ouvertes à la
+                    préinscription devront être confirmées par
+                    l'administration pour chaque campagne.
+                </p>
+
+                <p>
+                    Nous vous invitons à consulter les conditions
+                    de préinscription avant de commencer votre démarche.
+                </p>
+
+            </div>
+
+            <div class="information-links">
+
+                <a th:href="@{/conditions}">
+                    Consulter les conditions →
+                </a>
+
+                <a th:href="@{/faq}">
+                    Consulter les questions fréquentes →
+                </a>
+
+                <a th:href="@{/inscription}">
+                    Accéder à l'inscription →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+            <strong>FACULTÉ DES SCIENCES</strong>
+            <p>Université de Yaoundé I</p>
+        </div>
+
+        <div class="footer-links">
+            <a th:href="@{/}">Accueil</a>
+            <a th:href="@{/a-propos}">À propos</a>
+            <a th:href="@{/conditions}">Conditions</a>
+            <a th:href="@{/faq}">FAQ</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 - Projet pédagogique de préinscription.
+            Tous droits réservés.
+        </p>
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
 package com.universite.preinscription.config;
 
-import com.universite.preinscription.security.UtilisateurDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
@@ -18,7 +18,8 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
-import org.springframework.http.HttpMethod;
+
+import com.universite.preinscription.security.UtilisateurDetailsService;
 
 /** Configuration de sécurité du backend A2, sans pages HTML ni formulaire Spring. */
 @Configuration
@@ -73,9 +74,20 @@ public class SecurityConfig {
             .exceptionHandling(exceptions -> exceptions
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
+                // Pages publiques et ressources statiques.
                 .requestMatchers(
+                    "/",
+                    "/a-propos",
+                    "/formations",
+                    "/conditions",
+                    "/faq",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
                     "/inscription",
                     "/connexion",
+                    "/inscription-form",
+                    "/connexion-form",
                     "/csrf",
                     "/error"
                 ).permitAll()
