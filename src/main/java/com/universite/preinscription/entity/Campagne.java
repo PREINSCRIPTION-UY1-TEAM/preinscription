@@ -1,55 +1,99 @@
 package com.universite.preinscription.entity;
 
 import com.universite.preinscription.enums.StatutCampagne;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
- * Entité JPA représentant une campagne de préinscription.
- * Une instance correspond à une ligne de la table « campagnes ».
- * Les champs sont manipulés par le service avant leur persistance.
+ * Représente une campagne de préinscription universitaire.
+ * Assure la persistance, la traçabilité et le contrôle
+ * des modifications concurrentes d'une même campagne.
  */
 @Entity
-@Table(name = "campagnes")
+@Table(
+        name = "campagnes",
+        indexes = {
+                @Index(
+                        name = "idx_campagnes_statut_periode",
+                        columnList = "statut,date_debut,date_fin"
+                )
+        }
+)
 public class Campagne {
 
-    // Identifiant technique généré automatiquement par la base de données.
+    // Identifiant unique généré automatiquement.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Nom officiel présenté aux utilisateurs dans les interfaces.
+    // Nom officiel de la campagne.
     @Column(nullable = false, length = 150)
     private String libelle;
 
-    // Période universitaire, par exemple « 2026-2027 ».
-    @Column(name = "annee_academique", nullable = false, length = 20)
+    // Année universitaire au format AAAA-AAAA.
+    @Column(
+            name = "annee_academique",
+            nullable = false,
+            length = 9
+    )
     private String anneeAcademique;
 
-    // Première date à partir de laquelle la campagne peut être ouverte.
+    // Premier jour de validité de la campagne.
     @Column(name = "date_debut", nullable = false)
     private LocalDate dateDebut;
 
-    // Dernière date pendant laquelle la campagne est valable.
+    // Dernier jour de validité de la campagne.
     @Column(name = "date_fin", nullable = false)
     private LocalDate dateFin;
 
-    // Stockage SQL de l'énumération sous forme de texte : BROUILLON, OUVERTE ou FERMEE.
+    // Une nouvelle campagne commence en état BROUILLON.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatutCampagne statut = StatutCampagne.BROUILLON;
 
-    // Constructeur vide requis par JPA pour instancier les objets persistés.
+    // Date de création non modifiable après insertion.
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime dateCreation;
+
+    // Date de la dernière modification.
+    @Column(nullable = false)
+    private LocalDateTime dateModification;
+
+    // Empêche l'écrasement d'une modification plus récente.
+    @Version
+    private Long version;
+
+    // Constructeur obligatoire pour JPA.
     public Campagne() {
     }
+
+    /**
+     * Initialise les données avant le premier
+     * enregistrement dans la base.
+     */
+    @PrePersist
+    protected void avantCreation() {
+
+        dateCreation = LocalDateTime.now();
+        dateModification = dateCreation;
+
+        if (statut == null) {
+            statut = StatutCampagne.BROUILLON;
+        }
+    }
+
+    /**
+     * Actualise la date de modification avant
+     * chaque mise à jour de la campagne.
+     */
+    @PreUpdate
+    protected void avantModification() {
+        dateModification = LocalDateTime.now();
+    }
+
+    // ================= GETTERS ET SETTERS =================
 
     public Long getId() {
         return id;
@@ -97,5 +141,19 @@ public class Campagne {
 
     public void setStatut(StatutCampagne statut) {
         this.statut = statut;
+    }
+
+    // Ces attributs sont gérés automatiquement par JPA.
+
+    public LocalDateTime getDateCreation() {
+        return dateCreation;
+    }
+
+    public LocalDateTime getDateModification() {
+        return dateModification;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 }
