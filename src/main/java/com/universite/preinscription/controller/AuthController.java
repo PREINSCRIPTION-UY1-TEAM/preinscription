@@ -7,6 +7,8 @@ import com.universite.preinscription.dto.InscriptionDTO;
 import com.universite.preinscription.entity.Utilisateur;
 import com.universite.preinscription.exception.EmailDejaUtiliseException;
 import com.universite.preinscription.service.UtilisateurService;
+import com.universite.preinscription.exception.FormationIntrouvableException;
+import com.universite.preinscription.exception.CodeFormationDejaUtiliseException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -132,6 +134,30 @@ class AuthExceptionHandler {
         // ou un compte désactivé afin de ne pas révéler l'existence du compte.
         return erreur(HttpStatus.UNAUTHORIZED, "Authentification refusée",
                 "Adresse email ou mot de passe incorrect, ou compte désactivé.");
+    }
+
+    // B2 : formation introuvable
+    @ExceptionHandler(FormationIntrouvableException.class)
+    public ResponseEntity<ApiErrorDTO> formationIntrouvable(
+            FormationIntrouvableException exception) {
+
+        return erreur(
+            HttpStatus.NOT_FOUND,
+            "Formation introuvable",
+            exception.getMessage()
+        );
+    }
+
+    // B2 : code de formation déjà utilisé
+    @ExceptionHandler(CodeFormationDejaUtiliseException.class)
+    public ResponseEntity<ApiErrorDTO> codeFormationDejaUtilise(
+            CodeFormationDejaUtiliseException exception) {
+
+        return erreur(
+            HttpStatus.CONFLICT,
+            "Conflit",
+            exception.getMessage()
+        );
     }
 
     private ResponseEntity<ApiErrorDTO> erreur(HttpStatus statut, String titre, String message) {

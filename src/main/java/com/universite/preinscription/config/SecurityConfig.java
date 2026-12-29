@@ -18,6 +18,7 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.http.HttpMethod;
 
 /** Configuration de sécurité du backend A2, sans pages HTML ni formulaire Spring. */
 @Configuration
@@ -71,13 +72,31 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))
             .exceptionHandling(exceptions -> exceptions
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-            .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/inscription", "/connexion", "/csrf", "/error").permitAll()
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(
+                    "/inscription",
+                    "/connexion",
+                    "/csrf",
+                    "/error"
+                ).permitAll()
+
                 .requestMatchers("/deconnexion").authenticated()
+
+                // B2 : gestion des formations
+
+                .requestMatchers(HttpMethod.GET, "/api/formations/toutes")
+                    .hasRole("ADMIN")
+
+                .requestMatchers(HttpMethod.GET, "/api/formations/**")
+                    .hasAnyRole("ADMIN", "CANDIDAT")
+
+                .requestMatchers("/api/formations/**")
+                    .hasRole("ADMIN")
+                // Protection des espaces utilisateurs
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/candidat/**").hasRole("CANDIDAT")
-                .anyRequest().authenticated());
 
+                .anyRequest().authenticated());
         // Aucun formLogin ni template : l'authentification est pilotée par l'API REST.
         return http.build();
     }
