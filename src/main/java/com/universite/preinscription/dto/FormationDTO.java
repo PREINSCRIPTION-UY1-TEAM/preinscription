@@ -1,18 +1,22 @@
 package com.universite.preinscription.dto;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Pattern;
 
 public class FormationDTO {
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
     @NotBlank(message = "Le code est obligatoire")
     @Size(max = 20, message = "Le code ne doit pas dépasser 20 caractères")
     @Pattern(
         regexp = "[a-zA-Z0-9_-]+",
-        message = "Le code doit contenir uniquement des lettres, chiffres, tirets ou underscores"
+        message = "Le code contient des caractères invalides"
     )
     private String code;
 
@@ -24,13 +28,34 @@ public class FormationDTO {
     @Size(max = 50, message = "Le niveau ne doit pas dépasser 50 caractères")
     private String niveau;
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private boolean actif = true;
 
+    // Constructeur utilisé notamment par les tests Java.
     public FormationDTO() {
     }
 
-    public FormationDTO(Long id, String code, String nom,
-                        String niveau, boolean actif) {
+    // Constructeur réservé à la réception des données JSON.
+    @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+    public FormationDTO(
+            @JsonProperty("code") String code,
+            @JsonProperty("nom") String nom,
+            @JsonProperty("niveau") String niveau) {
+
+        this.code = code;
+        this.nom = nom;
+        this.niveau = niveau;
+    }
+
+    // Constructeur utilisé par FormationService.
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    public FormationDTO(
+            Long id,
+            String code,
+            String nom,
+            String niveau,
+            boolean actif) {
+
         this.id = id;
         this.code = code;
         this.nom = nom;
