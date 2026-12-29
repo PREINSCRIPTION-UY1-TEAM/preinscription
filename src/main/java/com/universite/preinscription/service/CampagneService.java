@@ -4,11 +4,14 @@ import com.universite.preinscription.dto.CampagneDTO;
 import com.universite.preinscription.entity.Campagne;
 import com.universite.preinscription.enums.StatutCampagne;
 import com.universite.preinscription.exception.CampagneInexistanteException;
+import com.universite.preinscription.exception.CampagneOuvertureConcurrenteException;
 import com.universite.preinscription.repository.CampagneRepository;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
+import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -16,6 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -26,9 +30,13 @@ import java.util.Optional;
 @Validated
 public class CampagneService {
 
-    // Fuseau horaire de l'université de Yaoundé I.
+    // Fuseau horaire officiel de l'université.
     private static final ZoneId ZONE_UNIVERSITE =
             ZoneId.of("Africa/Douala");
+
+    // Nom de la contrainte garantissant l'unicité d'ouverture.
+    private static final String CONTRAINTE_OUVERTURE =
+            "uk_campagnes_cle_ouverture";
 
     private final CampagneRepository campagneRepository;
 
@@ -40,10 +48,7 @@ public class CampagneService {
 
     // ==================== CREATION ====================
 
-    /**
-     * Crée une campagne après validation des données.
-     * Toute nouvelle campagne commence en BROUILLON.
-     */
+    // Crée une campagne avec le statut initial BROUILLON.
     @Transactional
     public Campagne creerCampagne(
             @NotNull @Valid CampagneDTO dto) {
@@ -61,10 +66,7 @@ public class CampagneService {
 
     // ================== MODIFICATION ==================
 
-    /**
-     * Modifie une campagne sans changer son statut.
-     * Une campagne fermée ne peut plus être modifiée.
-     */
+    // Modifie une campagne sans changer son statut.
     @Transactional
     public Campagne modifierCampagne(
             Long id,
@@ -99,10 +101,7 @@ public class CampagneService {
 
     // ================= CONSULTATION ===================
 
-    /**
-     * Retourne les campagnes classées de la plus
-     * récente à la plus ancienne.
-     */
+    // Liste les campagnes de la plus récente à la plus ancienne.
     @Transactional(readOnly = true)
     public List<Campagne> listerCampagnes() {
 
@@ -110,17 +109,14 @@ public class CampagneService {
                 .findAllByOrderByDateDebutDescIdDesc();
     }
 
-    // Recherche une campagne précise par son identifiant.
+    // Recherche une campagne précise.
     @Transactional(readOnly = true)
     public Campagne rechercherCampagne(Long id) {
 
         return rechercherParId(id);
     }
 
-    /**
-     * Recherche une campagne ouverte dont la période
-     * comprend la date actuelle.
-     */
+    // Recherche la campagne ouverte et valide aujourd'hui.
     @Transactional(readOnly = true)
     public Optional<Campagne> rechercherCampagneActive() {
 
@@ -137,15 +133,15 @@ public class CampagneService {
     // =================== OUVERTURE ====================
 
     /**
-     * Ouvre une campagne valide et ferme les autres
-     * campagnes ouvertes dans la même transaction.
+     * Ouvre une campagne valide dans une transaction unique.
+     * Combine verrouillage pessimiste et contrainte d'unicité.
      */
     @Transactional
     public Campagne ouvrirCampagne(Long id) {
 
         validerIdentifiant(id);
 
-        // Verrouille les campagnes avant toute lecture métier.
+        // Verrouille les campagnes existantes.
         List<Campagne> campagnes =
                 campagneRepository.verrouillerToutesLesCampagnes();
 
@@ -158,7 +154,7 @@ public class CampagneService {
                         )
                 );
 
-        // Une campagne fermée est dans un état définitif.
+        // Une campagne fermée ne peut pas être rouverte.
         if (campagne.getStatut() == StatutCampagne.FERMEE) {
 
             throw new IllegalStateException(
@@ -166,7 +162,7 @@ public class CampagneService {
             );
         }
 
-        // Vérifie la période avant de fermer les autres campagnes.
+        // Vérifie la période avant toute modification.
         if (!estDansPeriode(
                 campagne.getDateDebut(),
                 campagne.getDateFin())) {
@@ -175,6 +171,8 @@ public class CampagneService {
                     "Impossible d'ouvrir une campagne future ou expirée."
             );
         }
+
+        boolean ancienneCampagneFermee = false;
 
         // Ferme les autres campagnes ouvertes.
         for (Campagne autre : campagnes) {
@@ -185,26 +183,53 @@ public class CampagneService {
                 autre.setStatut(StatutCampagne.FERMEE);
 
                 campagneRepository.save(autre);
+
+                ancienneCampagneFermee = true;
             }
         }
 
-        // Évite une modification inutile du statut.
-        if (campagne.getStatut() == StatutCampagne.OUVERTE) {
+        try {
 
-            return campagne;
+            // Libère la clé unique avant la nouvelle ouverture.
+            if (ancienneCampagneFermee) {
+
+                campagneRepository.flush();
+            }
+
+            // Une campagne déjà ouverte reste inchangée.
+            if (campagne.getStatut() == StatutCampagne.OUVERTE) {
+
+                return campagne;
+            }
+
+            campagne.setStatut(StatutCampagne.OUVERTE);
+
+            Campagne resultat =
+                    campagneRepository.save(campagne);
+
+            // Force la vérification immédiate de la contrainte SQL.
+            campagneRepository.flush();
+
+            return resultat;
+
+        } catch (DataIntegrityViolationException exception) {
+
+            // Traduit uniquement la violation de notre contrainte.
+            if (estConflitOuverture(exception)) {
+
+                throw new CampagneOuvertureConcurrenteException(
+                        exception
+                );
+            }
+
+            // Ne masque pas les autres erreurs de persistance.
+            throw exception;
         }
-
-        campagne.setStatut(StatutCampagne.OUVERTE);
-
-        return campagneRepository.save(campagne);
     }
 
     // =================== FERMETURE ====================
 
-    /**
-     * Ferme définitivement une campagne ouverte.
-     * Une campagne déjà fermée reste inchangée.
-     */
+    // Ferme définitivement une campagne ouverte.
     @Transactional
     public Campagne fermerCampagne(Long id) {
 
@@ -229,10 +254,7 @@ public class CampagneService {
 
     // ================== VERIFICATION ==================
 
-    /**
-     * Vérifie le statut et la période de validité.
-     * Cette méthode pourra être utilisée par B3.
-     */
+    // Vérifie le statut et la période pour les autres modules.
     @Transactional(readOnly = true)
     public boolean estOuverte(Long id) {
 
@@ -247,6 +269,43 @@ public class CampagneService {
 
     // ================= METHODES INTERNES ==============
 
+    /**
+     * Identifie la contrainte d'unicité violée.
+     * Accepte les noms générés par H2 et MySQL.
+     */
+    private boolean estConflitOuverture(Throwable exception) {
+
+        Throwable cause = exception;
+
+        while (cause != null) {
+
+            if (cause instanceof ConstraintViolationException violation) {
+
+                String nom = violation.getConstraintName();
+
+                if (nom != null) {
+
+                    String nomNormalise = nom
+                            .toLowerCase(Locale.ROOT)
+                            .replace("`", "")
+                            .replace("\"", "");
+
+                    if (nomNormalise.matches(
+                            "(?:[a-z0-9_]+\\.)*"
+                                    + CONTRAINTE_OUVERTURE
+                                    + "(?:_index_[a-z0-9_]+)?")) {
+
+                        return true;
+                    }
+                }
+            }
+
+            cause = cause.getCause();
+        }
+
+        return false;
+    }
+
     // Recherche une campagne ou déclenche une exception métier.
     private Campagne rechercherParId(Long id) {
 
@@ -260,7 +319,7 @@ public class CampagneService {
                 );
     }
 
-    // Refuse les identifiants absents ou négatifs.
+    // Refuse les identifiants invalides.
     private void validerIdentifiant(Long id) {
 
         if (id == null || id <= 0) {
@@ -287,7 +346,7 @@ public class CampagneService {
         campagne.setDateFin(dto.getDateFin());
     }
 
-    // Centralise les validations nécessaires à l'enregistrement.
+    // Centralise les validations métier.
     private void validerDonnees(CampagneDTO dto) {
 
         if (dto == null) {
@@ -314,7 +373,7 @@ public class CampagneService {
         );
     }
 
-    // Vérifie le format et la succession des années universitaires.
+    // Vérifie le format et la succession des années.
     private void validerAnneeAcademique(String annee) {
 
         if (annee == null
@@ -339,7 +398,7 @@ public class CampagneService {
         }
     }
 
-    // Vérifie que la date de début précède la date de fin.
+    // Vérifie la cohérence des dates.
     private void validerPeriode(
             LocalDate dateDebut,
             LocalDate dateFin) {
@@ -359,13 +418,13 @@ public class CampagneService {
         }
     }
 
-    // Retourne la date actuelle selon le fuseau du Cameroun.
+    // Retourne la date actuelle au Cameroun.
     private LocalDate dateActuelle() {
 
         return LocalDate.now(ZONE_UNIVERSITE);
     }
 
-    // Vérifie une période en incluant ses deux dates limites.
+    // Vérifie une période en incluant les dates limites.
     private boolean estDansPeriode(
             LocalDate dateDebut,
             LocalDate dateFin) {

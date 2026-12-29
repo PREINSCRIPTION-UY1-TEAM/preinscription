@@ -7,13 +7,19 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * Représente une campagne de préinscription universitaire.
- * Assure la persistance, la traçabilité et le contrôle
- * des modifications concurrentes d'une même campagne.
+ * Représente une campagne de préinscription.
+ * Assure la persistance, la traçabilité et
+ * la protection contre les modifications concurrentes.
  */
 @Entity
 @Table(
         name = "campagnes",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_campagnes_cle_ouverture",
+                        columnNames = "cle_ouverture"
+                )
+        },
         indexes = {
                 @Index(
                         name = "idx_campagnes_statut_periode",
@@ -40,20 +46,28 @@ public class Campagne {
     )
     private String anneeAcademique;
 
-    // Premier jour de validité de la campagne.
+    // Premier jour de validité.
     @Column(name = "date_debut", nullable = false)
     private LocalDate dateDebut;
 
-    // Dernier jour de validité de la campagne.
+    // Dernier jour de validité.
     @Column(name = "date_fin", nullable = false)
     private LocalDate dateFin;
 
-    // Une nouvelle campagne commence en état BROUILLON.
+    // Toute nouvelle campagne commence en BROUILLON.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatutCampagne statut = StatutCampagne.BROUILLON;
 
-    // Date de création non modifiable après insertion.
+    /**
+     * Vaut 1 lorsque la campagne est ouverte.
+     * Vaut NULL dans les autres états.
+     * La contrainte unique interdit deux clés égales à 1.
+     */
+    @Column(name = "cle_ouverture")
+    private Integer cleOuverture;
+
+    // Date de création non modifiable.
     @Column(nullable = false, updatable = false)
     private LocalDateTime dateCreation;
 
@@ -61,7 +75,7 @@ public class Campagne {
     @Column(nullable = false)
     private LocalDateTime dateModification;
 
-    // Empêche l'écrasement d'une modification plus récente.
+    // Contrôle optimiste des modifications concurrentes.
     @Version
     private Long version;
 
@@ -69,10 +83,7 @@ public class Campagne {
     public Campagne() {
     }
 
-    /**
-     * Initialise les données avant le premier
-     * enregistrement dans la base.
-     */
+    // Initialise les données avant le premier enregistrement.
     @PrePersist
     protected void avantCreation() {
 
@@ -82,15 +93,24 @@ public class Campagne {
         if (statut == null) {
             statut = StatutCampagne.BROUILLON;
         }
+
+        synchroniserCleOuverture();
     }
 
-    /**
-     * Actualise la date de modification avant
-     * chaque mise à jour de la campagne.
-     */
+    // Actualise les données avant chaque modification.
     @PreUpdate
     protected void avantModification() {
+
         dateModification = LocalDateTime.now();
+
+        synchroniserCleOuverture();
+    }
+
+    // Maintient la cohérence entre le statut et la clé unique.
+    private void synchroniserCleOuverture() {
+
+        cleOuverture =
+                statut == StatutCampagne.OUVERTE ? 1 : null;
     }
 
     // ================= GETTERS ET SETTERS =================
@@ -140,10 +160,13 @@ public class Campagne {
     }
 
     public void setStatut(StatutCampagne statut) {
+
         this.statut = statut;
+
+        synchroniserCleOuverture();
     }
 
-    // Ces attributs sont gérés automatiquement par JPA.
+    // Attributs gérés automatiquement par JPA.
 
     public LocalDateTime getDateCreation() {
         return dateCreation;
