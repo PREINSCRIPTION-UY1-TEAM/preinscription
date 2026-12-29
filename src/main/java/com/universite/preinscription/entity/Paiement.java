@@ -6,6 +6,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+
+
 @Entity
 @Table(
     name = "paiement",
@@ -13,7 +15,18 @@ import java.time.LocalDateTime;
         @UniqueConstraint(name = "uk_paiement_reference", columnNames = "reference"),
         @UniqueConstraint(name = "uk_paiement_dossier", columnNames = "dossier_id")
     }
-)    
+) 
+
+   /*  @Entity
+    @Table(
+    name = "paiement",
+    uniqueConstraints = {
+        @UniqueConstraint(name = "uk_paiement_dossier", columnNames = {"dossier_id"}),
+        @UniqueConstraint(name = "uk_paiement_reference_canal", columnNames = {"reference", "canal"})
+    }
+    )
+    */
+
 
 public class Paiement {
     @Id
