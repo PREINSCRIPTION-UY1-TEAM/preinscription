@@ -6,9 +6,17 @@ import com.universite.preinscription.repository.FormationRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Configuration
+@Profile("demo")
 public class FormationDataInitializer {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(FormationDataInitializer.class);
 
     @Bean
     CommandLineRunner initialiserFormations(
@@ -16,58 +24,43 @@ public class FormationDataInitializer {
 
         return args -> {
 
-            if (!formationRepository.existsByCode("INFO-L1")) {
-                Formation formation = new Formation();
-                formation.setCode("INFO-L1");
-                formation.setNom("Informatique");
-                formation.setNiveau("Licence 1");
-                formation.setActif(true);
+            creerSiAbsente(formationRepository,
+                    "INFO-L1", "Informatique", "Licence 1");
 
-                formationRepository.save(formation);
-            }
+            creerSiAbsente(formationRepository,
+                    "MATH-L1", "Mathématiques", "Licence 1");
 
-            if (!formationRepository.existsByCode("MATH-L1")) {
-                Formation formation = new Formation();
-                formation.setCode("MATH-L1");
-                formation.setNom("Mathématiques");
-                formation.setNiveau("Licence 1");
-                formation.setActif(true);
+            creerSiAbsente(formationRepository,
+                    "PHY-L1", "Physique", "Licence 1");
 
-                formationRepository.save(formation);
-            }
+            creerSiAbsente(formationRepository,
+                    "CHIM-L1", "Chimie", "Licence 1");
 
-            if (!formationRepository.existsByCode("PHY-L1")) {
-                Formation formation = new Formation();
-                formation.setCode("PHY-L1");
-                formation.setNom("Physique");
-                formation.setNiveau("Licence 1");
-                formation.setActif(true);
+            creerSiAbsente(formationRepository,
+                    "BIO-L1", "Biologie", "Licence 1");
 
-                formationRepository.save(formation);
-            }
-
-            if (!formationRepository.existsByCode("CHIM-L1")) {
-                Formation formation = new Formation();
-                formation.setCode("CHIM-L1");
-                formation.setNom("Chimie");
-                formation.setNiveau("Licence 1");
-                formation.setActif(true);
-
-                formationRepository.save(formation);
-            }
-
-            if (!formationRepository.existsByCode("BIO-L1")) {
-                Formation formation = new Formation();
-                formation.setCode("BIO-L1");
-                formation.setNom("Biologie");
-                formation.setNiveau("Licence 1");
-                formation.setActif(true);
-
-                formationRepository.save(formation);
-            }
-            System.out.println(
-                "Les formations de démonstration ont été initialisées."
+            logger.info(
+                "Initialisation des formations de démonstration terminée."
             );
         };
+    }
+
+    private void creerSiAbsente(
+            FormationRepository repository,
+            String code,
+            String nom,
+            String niveau) {
+
+        if (!repository.existsByCode(code)) {
+
+            Formation formation = new Formation();
+
+            formation.setCode(code);
+            formation.setNom(nom);
+            formation.setNiveau(niveau);
+            formation.setActif(true);
+
+            repository.save(formation);
+        }
     }
 }
