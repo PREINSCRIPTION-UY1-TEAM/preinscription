@@ -1,31 +1,31 @@
 package com.universite.preinscription.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class FormationDTO {
+
     private Long id;
 
     @NotBlank(message = "Le code est obligatoire")
-    @Size(max = 20, message = "Le code ne doit pas dépasser 20 caracteres")
-    private String code; 
+    @Size(max = 20, message = "Le code ne doit pas dépasser 20 caractères")
+    private String code;
 
     @NotBlank(message = "Le nom est obligatoire")
-    @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caracteres")
+    @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères")
     private String nom;
 
     @NotBlank(message = "Le niveau est obligatoire")
-    @Size(max = 50, message = "Le niveau ne doit pas dépasser 50 caracteres")
+    @Size(max = 50, message = "Le niveau ne doit pas dépasser 50 caractères")
     private String niveau;
 
-    @NotNull(message = "Le statut de la formation est obligatoire")
-    private boolean actif;
+    private boolean actif = true;
 
     public FormationDTO() {
-
     }
-    public FormationDTO(Long id, String code, String nom, String niveau, boolean actif) {
+
+    public FormationDTO(Long id, String code, String nom,
+                        String niveau, boolean actif) {
         this.id = id;
         this.code = code;
         this.nom = nom;
@@ -33,34 +33,43 @@ public class FormationDTO {
         this.actif = actif;
     }
 
-    public Long getId(){
+    public Long getId() {
         return id;
     }
+
     public void setId(Long id) {
         this.id = id;
     }
+
     public String getCode() {
         return code;
     }
+
     public void setCode(String code) {
         this.code = code;
     }
+
     public String getNom() {
         return nom;
     }
+
     public void setNom(String nom) {
         this.nom = nom;
     }
+
     public String getNiveau() {
         return niveau;
     }
+
     public void setNiveau(String niveau) {
         this.niveau = niveau;
     }
-    public Boolean isActif() {
+
+    public boolean isActif() {
         return actif;
     }
-    public void setActif(Boolean actif) {
+
+    public void setActif(boolean actif) {
         this.actif = actif;
     }
 }
