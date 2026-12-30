@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Navigation commune aux pages publiques -->
+<header class="site-header" th:fragment="navigation(pageActive)">
+
+    <div class="ds-container navigation-container">
+
+        <!-- Identité universitaire provisoirement textuelle -->
+        <a class="site-brand" th:href="@{/}">
+            <strong>Faculté des Sciences</strong>
+            <span>Université de Yaoundé I</span>
+        </a>
+
+        <!-- Bouton de navigation sur mobile -->
+        <button type="button"
+                class="menu-toggle"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="public-navigation">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="public-navigation"
+             class="site-navigation"
+             aria-label="Navigation principale">
+
+            <a th:href="@{/}"
+               th:classappend="${pageActive == 'accueil'} ? 'active' : ''"
+               th:attr="aria-current=${pageActive == 'accueil' ? 'page' : null}">
+                Accueil
+            </a>
+
+            <a th:href="@{/a-propos}"
+               th:classappend="${pageActive == 'a-propos'} ? 'active' : ''">
+                À propos
+            </a>
+
+            <a th:href="@{/formations}"
+               th:classappend="${pageActive == 'formations'} ? 'active' : ''">
+                Formations
+            </a>
+
+            <a th:href="@{/conditions}"
+               th:classappend="${pageActive == 'conditions'} ? 'active' : ''">
+                Conditions
+            </a>
+
+            <a th:href="@{/faq}"
+               th:classappend="${pageActive == 'faq'} ? 'active' : ''">
+                FAQ
+            </a>
+
+            <div class="navigation-actions">
+                <a th:href="@{/connexion}">
+                    Connexion
+                </a>
+
+                <a th:href="@{/inscription}"
+                   class="ds-button ds-button-primary">
+                    Créer un compte
+                </a>
+            </div>
+
+        </nav>
+
+    </div>
+
+</header>
+
+</body>
+</html>

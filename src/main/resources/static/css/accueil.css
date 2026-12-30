@@ -1,0 +1,560 @@
+
+/* ==========================================================
+   PAGE D'ACCUEIL — PLATEFORME DE PREINSCRIPTION
+   ========================================================== */
+
+
+/* 01. Navigation principale */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.navigation-container {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.site-brand {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.site-brand:hover {
+    text-decoration: none;
+}
+
+.site-brand strong {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.site-brand span {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.site-navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-navigation > a,
+.navigation-actions > a:not(.ds-button) {
+    color: var(--color-text);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.site-navigation > a.active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.navigation-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: 12px;
+}
+
+.navigation-actions .ds-button {
+    min-height: 38px;
+    padding: 8px 16px;
+    white-space: nowrap;
+}
+
+
+/* 02. Menu mobile */
+
+.menu-toggle {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    border: 0;
+    padding: 12px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 5px auto;
+
+    background: var(--color-text);
+
+    transition: transform var(--duration-normal);
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+
+/* 03. Bandeau académique */
+
+.academic-bar {
+    padding: 12px 20px;
+    background: var(--color-background);
+
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+
+/* 04. Section principale */
+
+.home-hero {
+    padding: 88px 0 72px;
+    background: var(--color-white);
+}
+
+.hero-content {
+    max-width: 850px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(36px, 5.5vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 650;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 24px auto 0;
+
+    color: var(--color-text-secondary);
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.65;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.hero-actions .ds-button {
+    padding: 12px 24px;
+}
+
+
+/* 05. Informations sur la campagne */
+
+.campaign-section {
+    background: var(--color-background);
+    padding: 44px 0;
+}
+
+.campaign-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.campaign-year {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.campaign-label {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.campaign-information {
+    padding-left: 40px;
+    border-left: 1px solid var(--color-border);
+}
+
+.campaign-information h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.campaign-information p {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+}
+
+
+/* 06. Présentation de la démarche */
+
+.admission-section {
+    padding: 88px 0;
+}
+
+.admission-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+}
+
+.section-introduction h2 {
+    margin-bottom: 20px;
+}
+
+.section-introduction p {
+    color: var(--color-text-secondary);
+    max-width: 380px;
+}
+
+.admission-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admission-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+
+    padding: 24px 0;
+    border-top: 1px solid var(--color-divider);
+}
+
+.admission-step:last-child {
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.step-number {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.step-content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.step-content p {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+}
+
+.step-content a {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* 07. Présentation des formations */
+
+.study-section {
+    background: var(--color-background);
+    padding: 80px 0;
+}
+
+.study-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.study-introduction h2 {
+    margin-bottom: 20px;
+}
+
+.study-introduction p {
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+    max-width: 460px;
+}
+
+.study-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.study-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.study-list li:first-child {
+    border-top: 1px solid var(--color-border);
+}
+
+.study-note {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 16px;
+}
+
+
+/* 08. Assistance aux candidats */
+
+.help-section {
+    padding: 80px 0;
+}
+
+.help-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+}
+
+.help-layout h2 {
+    margin-bottom: 16px;
+}
+
+.help-introduction p {
+    color: var(--color-text-secondary);
+    margin-bottom: 20px;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.faq-item:first-child {
+    border-top: 1px solid var(--color-divider);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 0;
+
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Le signe + indique une action réelle d'ouverture */
+
+.faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding-bottom: 22px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+}
+
+
+/* 09. Pied de page */
+
+.site-footer {
+    background: var(--color-background);
+    border-top: 1px solid var(--color-divider);
+    padding: 48px 0 24px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+}
+
+.footer-identity h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.footer-identity p {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.footer-column h3 {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.footer-column a {
+    display: block;
+    width: fit-content;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--color-border);
+    margin-top: 40px;
+    padding-top: 20px;
+
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+
+/* 10. Adaptation aux tablettes et téléphones */
+
+@media (max-width: 1100px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-navigation {
+        display: none;
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        padding: 24px 32px;
+
+        background: var(--color-white);
+        border-bottom: 1px solid var(--color-border);
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-navigation.is-open {
+        display: flex;
+    }
+
+    .site-navigation > a {
+        padding: 14px 0;
+        font-size: 16px;
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    .navigation-actions {
+        margin: 24px 0 0;
+        flex-wrap: wrap;
+    }
+
+    .admission-layout,
+    .study-layout,
+    .help-layout {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navigation-container {
+        min-height: 64px;
+    }
+
+    .home-hero {
+        padding: 64px 0 56px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(34px, 8vw, 48px);
+    }
+
+    .campaign-content,
+    .admission-layout,
+    .study-layout,
+    .help-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .campaign-information {
+        padding: 24px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .admission-section,
+    .study-section,
+    .help-section {
+        padding: 56px 0;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .footer-identity {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .site-brand strong {
+        font-size: 14px;
+    }
+
+    .site-brand span {
+        font-size: 11px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .ds-button {
+        width: 100%;
+    }
+
+    .admission-step {
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+    }
+
+    .step-number {
+        font-size: 20px;
+    }
+
+    .site-navigation {
+        padding-inline: 20px;
+    }
+}
