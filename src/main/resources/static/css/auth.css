@@ -1,294 +1,351 @@
-/* =====================================
-   CONFIGURATION GENERALE
-===================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* ==========================================================
+   AUTHENTIFICATION — FACULTÉ DES SCIENCES
+   Connexion et création de compte
+   ========================================================== */
+
+
+/* 01. Structure générale */
 
 body.auth-page {
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f3f8;
-    color: #29243a;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--color-white);
 }
 
 
-/* =====================================
-   CONTENEUR PRINCIPAL
-===================================== */
+/* 02. En-tête institutionnel */
+
+.auth-header {
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.auth-header-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.auth-brand:hover {
+    text-decoration: none;
+}
+
+.auth-brand strong {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.auth-brand span {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.auth-home-link {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+
+/* 03. Organisation du contenu */
+
+.auth-main {
+    flex: 1;
+    width: 100%;
+    padding: 72px 24px;
+}
 
 .auth-container {
     width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+}
+
+.auth-container-register {
     max-width: 540px;
-    margin: auto;
 }
 
-.auth-form-wrapper {
-    width: 100%;
-    background: #ffffff;
-    padding: 42px 45px;
-    border-radius: 16px;
-    box-shadow: 0 12px 45px rgba(40, 25, 70, 0.08);
+.auth-heading {
+    margin-bottom: 32px;
+}
+
+.auth-heading h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+}
+
+.auth-heading p {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
 }
 
 
-/* =====================================
-   LOGO
-===================================== */
+/* 04. Formulaires */
 
-.auth-logo {
+.auth-form {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    text-decoration: none;
-    color: #39215f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 35px;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.logo-symbol {
-    width: 46px;
-    height: 46px;
-    background: #542d82;
-    color: white;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    font-weight: 800;
-}
-
-
-/* =====================================
-   TITRE
-===================================== */
-
-.form-heading {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.form-label {
-    color: #9366b5;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.form-heading h1 {
-    font-size: 28px;
-    color: #35204f;
-    margin: 12px 0;
-}
-
-.form-heading p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #777184;
-}
-
-
-/* =====================================
-   FORMULAIRE
-===================================== */
-
-.form-row {
+.auth-form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 19px;
+.auth-form .ds-field {
+    min-width: 0;
 }
 
-.form-group label {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #40364f;
+.auth-form .ds-input {
+    min-height: 50px;
 }
 
-.form-group input {
-    width: 100%;
-    height: 47px;
-    padding: 0 14px;
-    border: 1px solid #ded9e7;
-    border-radius: 8px;
-    outline: none;
-    font-size: 13px;
-    color: #35204f;
-    background: #ffffff;
-    transition: 0.2s ease;
+.auth-form .ds-label {
+    font-weight: 500;
 }
 
-.form-group input::placeholder {
-    color: #aaa4b5;
+.auth-submit {
+    min-height: 48px;
+    margin-top: 4px;
 }
 
-.form-group input:focus {
-    border-color: #7545a3;
-    box-shadow: 0 0 0 3px rgba(117, 69, 163, 0.10);
-}
-
-
-/* =====================================
-   ERREURS
-===================================== */
-
-.field-error {
-    color: #d73545;
-    font-size: 11px;
-    margin-top: 6px;
-}
-
-.form-global-error {
-    background: #fff0f0;
-    border: 1px solid #f2caca;
-    color: #c62828;
-    padding: 12px;
-    border-radius: 7px;
+.auth-required-note {
+    color: var(--color-text-secondary);
     font-size: 13px;
     margin-bottom: 20px;
 }
 
 
-/* =====================================
-   BOUTON
-===================================== */
+/* 05. Visibilité du mot de passe */
 
-.submit-button {
-    width: 100%;
-    height: 49px;
-    background: #542d82;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
+.password-wrapper {
+    position: relative;
+}
+
+/* Réserve suffisamment de place pour l'icône. */
+
+.password-wrapper .ds-input {
+    padding-right: 56px;
+}
+
+/* Bouton discret intégré au champ de saisie. */
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+
+    color: var(--color-text-secondary);
     cursor: pointer;
-    margin-top: 8px;
-    transition: 0.25s ease;
+
+    transition:
+        color var(--duration-fast),
+        background-color var(--duration-fast);
 }
 
-.submit-button:hover {
-    background: #3f2065;
-    transform: translateY(-1px);
+/* Dimensions constantes de l'icône SVG. */
+
+.password-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
 }
 
-.submit-button span {
-    margin-left: 8px;
-    font-size: 18px;
+/* Retour visuel lors du survol. */
+
+.password-toggle:hover {
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+/* Indique que le mot de passe est visible. */
+
+.password-toggle[aria-pressed="true"] {
+    color: var(--color-primary);
+}
+
+/* Navigation accessible au clavier. */
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+/* Évite le double bouton de visibilité dans Edge. */
+
+.password-wrapper input::-ms-reveal {
+    display: none;
 }
 
 
-/* =====================================
-   LIENS
-===================================== */
+/* 06. Messages et erreurs */
+
+.auth-message {
+    margin-bottom: 24px;
+}
+
+.ds-field-error {
+    overflow-wrap: anywhere;
+}
+
+.ds-field-error:empty {
+    display: none;
+}
+
+
+/* 07. Liens complémentaires */
 
 .auth-alternative {
+    margin-top: 32px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-divider);
+
     text-align: center;
-    margin-top: 25px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.auth-alternative a {
+    font-weight: 500;
+}
+
+.auth-legal {
+    margin-top: 24px;
     font-size: 13px;
-    color: #777184;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
 }
 
-.auth-alternative a,
-.form-legal a {
-    color: #684094;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.auth-alternative a:hover,
-.form-legal a:hover {
+.auth-legal a {
     text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.form-legal {
-    text-align: center;
-    font-size: 11px;
-    color: #9993a3;
-    margin-top: 18px;
-    line-height: 1.6;
+
+/* 08. Pied de page */
+
+.auth-footer {
+    padding: 24px 0;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-divider);
 }
 
-.back-link {
-    display: block;
-    text-align: center;
-    margin-top: 25px;
-    color: #786b89;
+.auth-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.auth-footer p,
+.auth-footer a {
+    color: var(--color-text-secondary);
     font-size: 12px;
-    text-decoration: none;
 }
 
-.back-link:hover {
-    color: #542d82;
+.auth-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+/* 09. Animation légère à l'arrivée */
+
+.auth-container {
+    animation: auth-appear 350ms var(--ease-standard) both;
+}
+
+@keyframes auth-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 10. Adaptation aux téléphones */
 
 @media (max-width: 600px) {
 
-    body.auth-page {
-        padding: 20px 12px;
-        align-items: flex-start;
+    .auth-header-inner {
+        min-height: 64px;
+        gap: 12px;
     }
 
-    .auth-form-wrapper {
-        padding: 30px 22px;
-        border-radius: 12px;
+    .auth-brand strong {
+        font-size: 14px;
     }
 
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-heading h1 {
-        font-size: 24px;
-    }
-
-    .auth-logo {
+    .auth-brand span {
         font-size: 11px;
     }
+
+    .auth-home-link {
+        font-size: 12px;
+    }
+
+    .auth-main {
+        padding: 40px 20px 48px;
+    }
+
+    .auth-heading {
+        margin-bottom: 28px;
+    }
+
+    .auth-form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .auth-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
-/* Champs obligatoires */
 
-.required {
-    color: #dc3545;
-    font-weight: 700;
-    margin-left: 3px;
-}
+/* 11. Respect des préférences d'accessibilité */
 
-/* =====================================
-   MESSAGE DE SUCCES
-===================================== */
+@media (prefers-reduced-motion: reduce) {
 
-.form-success {
-    background: #eaf8ef;
-    border: 1px solid #b9e5c8;
-    color: #237443;
-    padding: 13px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 20px;
+    .auth-container {
+        animation: none;
+    }
 }

@@ -1,145 +1,322 @@
+
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Créer un compte | Université de Yaoundé I</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <title>Créer un compte | Faculté des Sciences - UY1</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/design-system.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/auth.css}">
+
+    <script th:src="@{/js/auth.js}" defer></script>
+
 </head>
 
 <body class="auth-page">
 
-<main class="auth-container">
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
 
-    <div class="auth-form-wrapper">
+<header th:replace="~{fragments/auth-layout :: entete}">
+</header>
 
-        <a th:href="@{/}" class="auth-logo">
-            <span class="logo-symbol">UY1</span>
-            <span>UNIVERSITÉ DE YAOUNDÉ I</span>
-        </a>
+<main id="contenu-principal" class="auth-main">
 
-        <div class="form-heading">
+    <div class="auth-container auth-container-register">
 
-            <span class="form-label">ESPACE CANDIDAT</span>
+        <!-- Présentation -->
 
-            <h1>Créer mon compte</h1>
+        <div class="auth-heading">
+
+            <h1>Créer un compte</h1>
 
             <p>
-                Renseignez vos informations pour accéder à la plateforme
-                de préinscription.
+                Renseignez vos informations personnelles pour
+                accéder à la plateforme de préinscription.
             </p>
 
         </div>
 
-        <form th:action="@{/inscription-form}"
+        <p class="auth-required-note">
+            Tous les champs sont obligatoires.
+        </p>
+
+
+        <!-- Erreurs métier retournées par le service -->
+
+        <div class="ds-message ds-message-danger auth-message"
+             th:if="${erreurInscription}"
+             th:text="${erreurInscription}"
+             role="alert">
+        </div>
+
+
+        <!-- Formulaire associé au DTO existant -->
+
+        <form class="auth-form"
+              th:action="@{/inscription-form}"
               th:object="${inscriptionDTO}"
               method="post">
 
-            <div class="form-global-error"
-                 th:if="${erreurInscription}"
-                 th:text="${erreurInscription}">
-            </div>
+            <!-- 01. Identité du candidat -->
 
-            <div class="form-row">
+            <div class="auth-form-row">
 
-                <div class="form-group">
-                    <label for="nom">Nom <span class="required">*</span></label>
-                    <input type="text"
+                <div class="ds-field">
+
+                    <label class="ds-label" for="nom">
+                        Nom
+                    </label>
+
+                    <input class="ds-input"
+                           type="text"
                            id="nom"
                            th:field="*{nom}"
-                           placeholder="Votre nom"
+                           th:attr="aria-invalid=${#fields.hasErrors('nom')}"
+                           aria-describedby="erreur-nom"
                            autocomplete="family-name"
+                           maxlength="100"
                            required>
-                    <small class="field-error" th:errors="*{nom}"></small>
+
+                    <small id="erreur-nom"
+                           class="ds-field-error"
+                           th:errors="*{nom}">
+                    </small>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="prenom">Prénom <span class="required">*</span></label>
-                    <input type="text"
+
+                <div class="ds-field">
+
+                    <label class="ds-label" for="prenom">
+                        Prénom
+                    </label>
+
+                    <input class="ds-input"
+                           type="text"
                            id="prenom"
                            th:field="*{prenom}"
-                           placeholder="Votre prénom"
+                           th:attr="aria-invalid=${#fields.hasErrors('prenom')}"
+                           aria-describedby="erreur-prenom"
                            autocomplete="given-name"
+                           maxlength="100"
                            required>
-                    <small class="field-error" th:errors="*{prenom}"></small>
+
+                    <small id="erreur-prenom"
+                           class="ds-field-error"
+                           th:errors="*{prenom}">
+                    </small>
+
                 </div>
 
             </div>
 
-            <div class="form-group">
-                <label for="email">Adresse e-mail <span class="required">*</span></label>
-                <input type="email"
+
+            <!-- 02. Coordonnées -->
+
+            <div class="ds-field">
+
+                <label class="ds-label" for="email">
+                    Adresse e-mail
+                </label>
+
+                <input class="ds-input"
+                       type="email"
                        id="email"
                        th:field="*{email}"
-                       placeholder="exemple@email.com"
+                       th:attr="aria-invalid=${#fields.hasErrors('email')}"
+                       aria-describedby="erreur-email"
+                       placeholder="nom@exemple.com"
                        autocomplete="email"
+                       maxlength="254"
                        required>
-                <small class="field-error" th:errors="*{email}"></small>
+
+                <small id="erreur-email"
+                       class="ds-field-error"
+                       th:errors="*{email}">
+                </small>
+
             </div>
 
-            <div class="form-group">
-                <label for="telephone">Numéro de téléphone <span class="required">*</span></label>
-                <input type="tel"
+
+            <div class="ds-field">
+
+                <label class="ds-label" for="telephone">
+                    Numéro de téléphone
+                </label>
+
+                <input class="ds-input"
+                       type="tel"
                        id="telephone"
                        th:field="*{telephone}"
-                       placeholder="+237 6XXXXXXXX"
+                       th:attr="aria-invalid=${#fields.hasErrors('telephone')}"
+                       aria-describedby="aide-telephone erreur-telephone"
+                       placeholder="+237699123456"
                        autocomplete="tel"
+                       maxlength="16"
                        required>
-                <small class="field-error" th:errors="*{telephone}"></small>
+
+                <small id="aide-telephone"
+                       class="ds-field-help">
+
+                    Saisissez votre numéro sans espaces.
+
+                </small>
+
+                <small id="erreur-telephone"
+                       class="ds-field-error"
+                       th:errors="*{telephone}">
+                </small>
+
             </div>
 
-            <div class="form-group">
-                <label for="motDePasse">Mot de passe <span class="required">*</span></label>
-                <input type="password"
-                       id="motDePasse"
-                       th:field="*{motDePasse}"
-                       placeholder="Minimum 8 caractères"
-                       autocomplete="new-password"
-                       required>
-                <small class="field-error" th:errors="*{motDePasse}"></small>
-            </div>
 
-            <div class="form-group">
-                <label for="confirmationMotDePasse">
-                    Confirmer le mot de passe <span class="required">*</span>
+            <!-- 03. Sécurité du compte -->
+            <!-- Pas de th:field sur les mots de passe :
+                 leurs valeurs ne doivent jamais être réaffichées. -->
+
+            <div class="ds-field">
+
+                <label class="ds-label" for="motDePasse">
+                    Mot de passe
                 </label>
-                <input type="password"
-                       id="confirmationMotDePasse"
-                       th:field="*{confirmationMotDePasse}"
-                       placeholder="Confirmez votre mot de passe"
-                       autocomplete="new-password"
-                       required>
-                <small class="field-error"
-                       th:errors="*{confirmationMotDePasse}"></small>
+
+                <div class="password-wrapper">
+
+                    <input class="ds-input"
+                           type="password"
+                           id="motDePasse"
+                           name="motDePasse"
+                           th:attr="aria-invalid=${#fields.hasErrors('motDePasse')}"
+                           aria-describedby="aide-password erreur-password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           maxlength="72"
+                           required>
+
+                    <button class="password-toggle"
+                            type="button"
+                            data-password-toggle="motDePasse"
+                            aria-controls="motDePasse"
+                            aria-pressed="false"
+                            hidden>
+
+                        Afficher
+
+                    </button>
+
+                </div>
+
+                <small id="aide-password"
+                       class="ds-field-help">
+
+                    Utilisez au minimum 8 caractères.
+
+                </small>
+
+                <small id="erreur-password"
+                       class="ds-field-error"
+                       th:errors="*{motDePasse}">
+                </small>
+
             </div>
 
-            <button type="submit" class="submit-button">
+
+            <div class="ds-field">
+
+                <label class="ds-label"
+                       for="confirmationMotDePasse">
+
+                    Confirmer le mot de passe
+
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input class="ds-input"
+                           type="password"
+                           id="confirmationMotDePasse"
+                           name="confirmationMotDePasse"
+                           th:attr="aria-invalid=${#fields.hasErrors('confirmationMotDePasse')}"
+                           aria-describedby="erreur-confirmation"
+                           autocomplete="new-password"
+                           minlength="8"
+                           maxlength="72"
+                           required>
+
+                    <button class="password-toggle"
+                            type="button"
+                            data-password-toggle="confirmationMotDePasse"
+                            aria-controls="confirmationMotDePasse"
+                            aria-pressed="false"
+                            hidden>
+
+                        Afficher
+
+                    </button>
+
+                </div>
+
+                <small id="erreur-confirmation"
+                       class="ds-field-error"
+                       th:errors="*{confirmationMotDePasse}">
+                </small>
+
+            </div>
+
+
+            <!-- Envoi vers le service d'inscription existant -->
+
+            <button type="submit"
+                    class="ds-button ds-button-primary
+                           ds-button-full auth-submit">
+
                 Créer mon compte
-                <span>→</span>
+
             </button>
 
         </form>
 
-        <div class="auth-alternative">
-            Vous avez déjà un compte ?
-            <a th:href="@{/connexion}">Se connecter</a>
-        </div>
 
-        <p class="form-legal">
-            En créant votre compte, vous acceptez les
-            <a th:href="@{/conditions}">conditions de préinscription</a>.
+        <!-- Informations complémentaires -->
+
+        <p class="auth-legal">
+
+            Avant de commencer votre démarche, consultez les
+
+            <a th:href="@{/conditions}">
+                conditions de préinscription
+            </a>.
+
         </p>
 
-        <a th:href="@{/}" class="back-link">
-            ← Retour à l'accueil
-        </a>
+
+        <div class="auth-alternative">
+
+            Vous avez déjà un compte ?
+
+            <a th:href="@{/connexion}">
+                Se connecter
+            </a>
+
+        </div>
 
     </div>
 
 </main>
+
+<footer th:replace="~{fragments/auth-layout :: piedDePage}">
+</footer>
 
 </body>
 </html>
