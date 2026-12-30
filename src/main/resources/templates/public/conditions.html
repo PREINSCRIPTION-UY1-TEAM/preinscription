@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
@@ -5,258 +6,302 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Conditions | Faculté des Sciences</title>
+    <title>Conditions de préinscription | Faculté des Sciences</title>
 
     <meta name="description"
-          content="Découvrez les étapes de préparation et de soumission d'un dossier de préinscription.">
+          content="Découvrez les démarches de préparation et de soumission d'un dossier de préinscription.">
 
-    <link rel="stylesheet" th:href="@{/css/public.css}">
+    <link rel="stylesheet" th:href="@{/css/design-system.css}">
+    <link rel="stylesheet" th:href="@{/css/accueil.css}">
+    <link rel="stylesheet" th:href="@{/css/pages-publiques.css}">
+
+    <script th:src="@{/js/navigation.js}" defer></script>
 </head>
 
-<body class="public-inner-page">
+<body class="public-content-page">
 
-<!-- BARRE SUPERIEURE -->
-<div class="topbar">
-    <div class="container topbar-content">
-        <span>Excellence • Science • Innovation</span>
-        <span>Plateforme de préinscription</span>
-    </div>
-</div>
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
 
-<!-- HEADER -->
-<header class="header">
-
-    <div class="container navbar">
-
-        <a th:href="@{/}" class="logo">
-            <span class="logo-symbol">UY1</span>
-
-            <span class="logo-text">
-                <strong>FACULTÉ DES SCIENCES</strong>
-                <small>Université de Yaoundé I</small>
-            </span>
-        </a>
-
-        <nav class="navigation">
-            <a th:href="@{/}">Accueil</a>
-            <a th:href="@{/a-propos}">À propos</a>
-            <a th:href="@{/formations}">Formations</a>
-            <a th:href="@{/conditions}" class="active">Conditions</a>
-            <a th:href="@{/faq}">FAQ</a>
-        </nav>
-
-        <div class="nav-actions">
-            <a th:href="@{/connexion}" class="btn btn-outline">
-                Connexion
-            </a>
-
-            <a th:href="@{/inscription}" class="btn btn-primary">
-                S'inscrire
-            </a>
-        </div>
-
-    </div>
-
+<header th:replace="~{fragments/navigation-publique :: navigation('conditions')}">
 </header>
 
+<main id="contenu-principal">
 
-<main>
+    <!-- Introduction au processus de préinscription -->
 
-<!-- INTRODUCTION -->
-    <section class="introduction">
+    <section class="page-intro">
 
-        <div class="container">
+        <div class="ds-container">
 
-            <div class="section-heading">
+            <h1>Préparer sa préinscription</h1>
 
-                <span class="section-label">AVANT DE COMMENCER</span>
-
-                <h2>Comprendre le processus de préinscription</h2>
-
-                <p>
-                    La préinscription s'effectue à travers un espace
-                    personnel sécurisé. Le candidat doit suivre
-                    les différentes étapes proposées par la plateforme
-                    afin de constituer et de soumettre son dossier.
-                </p>
-
-            </div>
+            <p>
+                Retrouvez les démarches à effectuer,
+                les précautions à prendre et les informations
+                nécessaires à la préparation de votre dossier.
+            </p>
 
         </div>
 
     </section>
 
 
-    <!-- ETAPES -->
-    <section class="steps-section">
+    <!-- Informations à vérifier avant toute démarche -->
 
-        <div class="container">
+    <section class="content-section">
 
-            <div class="section-heading">
+        <div class="ds-container editorial-layout">
 
-                <span class="section-label">LES ÉTAPES</span>
+            <h2>Avant de commencer</h2>
 
-                <h2>Comment effectuer sa préinscription ?</h2>
-
-                <p>
-                    Voici le parcours général prévu pour les candidats.
-                </p>
-
-            </div>
-
-            <div class="steps-grid">
-
-                <article class="step-card">
-
-                    <span class="step-number">01</span>
-
-                    <h3>Créer un compte</h3>
-
-                    <p>
-                        Renseignez les informations demandées
-                        pour créer votre compte candidat.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">02</span>
-
-                    <h3>Se connecter</h3>
-
-                    <p>
-                        Connectez-vous à votre espace personnel
-                        à l'aide de vos identifiants.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">03</span>
-
-                    <h3>Remplir le formulaire</h3>
-
-                    <p>
-                        Complétez les informations personnelles
-                        et académiques demandées.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">04</span>
-
-                    <h3>Choisir une formation</h3>
-
-                    <p>
-                        Sélectionnez une formation parmi celles
-                        ouvertes pour la campagne concernée.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">05</span>
-
-                    <h3>Déposer les documents</h3>
-
-                    <p>
-                        Téléversez les pièces justificatives
-                        demandées dans votre espace candidat.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">06</span>
-
-                    <h3>Soumettre la preuve de paiement</h3>
-
-                    <p>
-                        Ajoutez la preuve de paiement demandée
-                        selon les modalités définies pour la campagne.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">07</span>
-
-                    <h3>Soumettre le dossier</h3>
-
-                    <p>
-                        Vérifiez les informations renseignées,
-                        puis transmettez votre dossier.
-                    </p>
-
-                </article>
-
-                <article class="step-card">
-
-                    <span class="step-number">08</span>
-
-                    <h3>Suivre son dossier</h3>
-
-                    <p>
-                        Consultez votre espace personnel pour
-                        suivre l'état du traitement et les décisions
-                        administratives.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- IMPORTANT -->
-    <section class="information-section">
-
-        <div class="container information-content">
-
-            <div>
-
-                <span class="section-label">INFORMATIONS IMPORTANTES</span>
-
-                <h2>Quelques précautions à prendre</h2>
+            <div class="editorial-content">
 
                 <p>
-                    Assurez-vous que les informations saisies
-                    sont exactes et que les documents transmis
-                    sont lisibles.
+                    Assurez-vous de disposer d'une adresse
+                    e-mail accessible et d'un numéro de
+                    téléphone valide.
                 </p>
 
                 <p>
-                    Les pièces justificatives, les frais éventuels,
-                    les délais et les conditions d'admission doivent
-                    être conformes aux instructions officielles
+                    Vérifiez les formations proposées,
+                    les conditions d'admission et les dates
                     de la campagne concernée.
                 </p>
 
+                <p>
+                    Les pièces justificatives et les éventuels
+                    frais de préinscription doivent correspondre
+                    aux instructions officielles de la campagne.
+                </p>
+
             </div>
 
-            <div class="information-links">
+        </div>
 
-                <a th:href="@{/formations}">
-                    Consulter les formations →
-                </a>
+    </section>
 
-                <a th:href="@{/faq}">
-                    Consulter les questions fréquentes →
-                </a>
 
-                <a th:href="@{/inscription}">
-                    Créer mon compte candidat →
-                </a>
+    <!-- Les huit étapes du parcours prévu -->
+
+    <section class="content-section">
+
+        <div class="ds-container editorial-layout">
+
+            <div>
+
+                <h2>Les étapes de la préinscription</h2>
+
+                <p>
+                    Suivez ce parcours pour préparer
+                    et transmettre votre dossier.
+                </p>
+
+            </div>
+
+            <ol class="procedure-list">
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">01</span>
+
+                    <div>
+
+                        <h3>Créer un compte</h3>
+
+                        <p>
+                            Renseignez vos informations
+                            personnelles et choisissez
+                            un mot de passe sécurisé.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">02</span>
+
+                    <div>
+
+                        <h3>Se connecter</h3>
+
+                        <p>
+                            Accédez à votre espace personnel
+                            avec votre adresse e-mail
+                            et votre mot de passe.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">03</span>
+
+                    <div>
+
+                        <h3>Remplir le formulaire</h3>
+
+                        <p>
+                            Complétez les informations
+                            personnelles et académiques
+                            demandées.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">04</span>
+
+                    <div>
+
+                        <h3>Choisir une formation</h3>
+
+                        <p>
+                            Sélectionnez une formation
+                            disponible pour la campagne
+                            de préinscription concernée.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">05</span>
+
+                    <div>
+
+                        <h3>Déposer les documents</h3>
+
+                        <p>
+                            Préparez et téléversez les
+                            pièces justificatives demandées.
+                            Assurez-vous qu'elles sont lisibles.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">06</span>
+
+                    <div>
+
+                        <h3>Justifier le paiement</h3>
+
+                        <p>
+                            Si un paiement est requis,
+                            transmettez la preuve demandée
+                            conformément aux modalités
+                            de la campagne.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">07</span>
+
+                    <div>
+
+                        <h3>Soumettre le dossier</h3>
+
+                        <p>
+                            Vérifiez l'ensemble des informations
+                            et des documents avant de transmettre
+                            votre dossier.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="procedure-item">
+
+                    <span class="procedure-number"
+                          aria-hidden="true">08</span>
+
+                    <div>
+
+                        <h3>Suivre son dossier</h3>
+
+                        <p>
+                            Consultez votre espace personnel
+                            pour connaître l'état du traitement
+                            et les décisions administratives.
+                        </p>
+
+                    </div>
+
+                </li>
+
+            </ol>
+
+        </div>
+
+    </section>
+
+
+    <!-- Rappel des précautions essentielles -->
+
+    <section class="content-section section-muted">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Informations importantes</h2>
+
+            <div class="editorial-content">
+
+                <p>
+                    Renseignez des informations exactes
+                    et vérifiez attentivement votre dossier
+                    avant sa soumission.
+                </p>
+
+                <p>
+                    Respectez les délais et les instructions
+                    de la campagne de préinscription.
+                </p>
+
+                <p>
+                    Ce guide présente le parcours prévu
+                    dans notre projet pédagogique.
+                    Il ne remplace pas les conditions
+                    officielles d'admission de l'université.
+                </p>
+
+                <div class="content-actions">
+
+                    <a th:href="@{/inscription}"
+                       class="ds-button ds-button-primary">
+                        Créer mon compte
+                    </a>
+
+                    <a th:href="@{/formations}">
+                        Consulter les formations
+                    </a>
+
+                </div>
 
             </div>
 
@@ -266,33 +311,7 @@
 
 </main>
 
-
-<!-- FOOTER -->
-<footer class="footer">
-
-    <div class="container footer-content">
-
-        <div class="footer-brand">
-            <strong>FACULTÉ DES SCIENCES</strong>
-            <p>Université de Yaoundé I</p>
-        </div>
-
-        <div class="footer-links">
-            <a th:href="@{/}">Accueil</a>
-            <a th:href="@{/a-propos}">À propos</a>
-            <a th:href="@{/formations}">Formations</a>
-            <a th:href="@{/faq}">FAQ</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>
-            © 2026 - Projet pédagogique de préinscription.
-            Tous droits réservés.
-        </p>
-    </div>
-
+<footer th:replace="~{fragments/pied-de-page-public :: piedDePage}">
 </footer>
 
 </body>

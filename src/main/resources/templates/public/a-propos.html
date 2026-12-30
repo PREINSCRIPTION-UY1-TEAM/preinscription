@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
@@ -10,74 +11,71 @@
     <meta name="description"
           content="Découvrez la plateforme pédagogique de préinscription de la Faculté des Sciences.">
 
-    <link rel="stylesheet" th:href="@{/css/public.css}">
+    <link rel="stylesheet" th:href="@{/css/design-system.css}">
+    <link rel="stylesheet" th:href="@{/css/accueil.css}">
+    <link rel="stylesheet" th:href="@{/css/pages-publiques.css}">
+
+    <script th:src="@{/js/navigation.js}" defer></script>
 </head>
 
-<body class="public-inner-page">
+<body class="public-content-page">
 
-<!-- BARRE SUPERIEURE -->
-<div class="topbar">
-    <div class="container topbar-content">
-        <span>Excellence • Science • Innovation</span>
-        <span>Plateforme de préinscription</span>
-    </div>
-</div>
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
 
-<!-- HEADER -->
-<header class="header">
+<!-- Navigation commune -->
 
-    <div class="container navbar">
-
-        <a th:href="@{/}" class="logo">
-            <span class="logo-symbol">UY1</span>
-
-            <span class="logo-text">
-                <strong>FACULTÉ DES SCIENCES</strong>
-                <small>Université de Yaoundé I</small>
-            </span>
-        </a>
-
-        <nav class="navigation">
-            <a th:href="@{/}">Accueil</a>
-            <a th:href="@{/a-propos}" class="active">À propos</a>
-            <a th:href="@{/formations}">Formations</a>
-            <a th:href="@{/conditions}">Conditions</a>
-            <a th:href="@{/faq}">FAQ</a>
-        </nav>
-
-        <div class="nav-actions">
-            <a th:href="@{/connexion}" class="btn btn-outline">
-                Connexion
-            </a>
-
-            <a th:href="@{/inscription}" class="btn btn-primary">
-                S'inscrire
-            </a>
-        </div>
-
-    </div>
-
+<header th:replace="~{fragments/navigation-publique :: navigation('a-propos')}">
 </header>
 
+<main id="contenu-principal">
 
-<main>
+    <!-- Présentation générale de la plateforme -->
 
-<!-- PRESENTATION -->
-    <section class="introduction">
+    <section class="page-intro">
 
-        <div class="container">
+        <div class="ds-container">
 
-            <div class="section-heading">
+            <h1>À propos de la plateforme</h1>
 
-                <span class="section-label">PRÉSENTATION</span>
+            <p>
+                Une plateforme pédagogique conçue pour faciliter
+                la préinscription à la Faculté des Sciences
+                de l'Université de Yaoundé I.
+            </p>
 
-                <h2>Une plateforme dédiée aux candidats</h2>
+        </div>
+
+    </section>
+
+
+    <!-- Objectif principal -->
+
+    <section class="content-section">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Notre objectif</h2>
+
+            <div class="editorial-content">
 
                 <p>
-                    Cette plateforme pédagogique a pour objectif
-                    de faciliter l'accès aux informations relatives
-                    à la préinscription à la Faculté des Sciences
-                    de l'Université de Yaoundé I.
+                    La préparation d'une préinscription nécessite
+                    de réunir plusieurs informations, de choisir
+                    une formation et de constituer un dossier.
+                </p>
+
+                <p>
+                    Cette plateforme a pour objectif de réunir
+                    ces démarches dans un espace numérique
+                    accessible aux candidats.
+                </p>
+
+                <p>
+                    Elle vise également à faciliter l'organisation
+                    et le traitement administratif des dossiers
+                    de préinscription.
                 </p>
 
             </div>
@@ -87,62 +85,52 @@
     </section>
 
 
-    <!-- OBJECTIFS -->
-    <section class="steps-section">
+    <!-- Les trois missions du projet -->
 
-        <div class="container">
+    <section class="content-section section-muted">
 
-            <div class="section-heading">
+        <div class="ds-container">
 
-                <span class="section-label">NOS OBJECTIFS</span>
+            <h2>Nos missions</h2>
 
-                <h2>Un processus structuré et accessible</h2>
+            <p>
+                Accompagner les candidats tout au long
+                de leur démarche.
+            </p>
 
-                <p>
-                    La plateforme vise à accompagner les candidats
-                    dans la préparation et le suivi de leur démarche.
-                </p>
+            <div class="mission-list">
 
-            </div>
-
-            <div class="steps-grid">
-
-                <article class="step-card">
-
-                    <span class="step-number">01</span>
+                <article class="mission-item">
 
                     <h3>Informer</h3>
 
                     <p>
                         Mettre à disposition les informations
-                        utiles concernant les formations et
-                        les conditions de préinscription.
+                        relatives aux formations et aux conditions
+                        de préinscription.
                     </p>
 
                 </article>
 
-                <article class="step-card">
-
-                    <span class="step-number">02</span>
+                <article class="mission-item">
 
                     <h3>Accompagner</h3>
 
                     <p>
-                        Guider les candidats dans les différentes
-                        étapes de préparation de leur dossier.
+                        Guider les candidats dans la préparation,
+                        la constitution et le suivi de leur dossier.
                     </p>
 
                 </article>
 
-                <article class="step-card">
-
-                    <span class="step-number">03</span>
+                <article class="mission-item">
 
                     <h3>Organiser</h3>
 
                     <p>
-                        Faciliter la gestion des dossiers
-                        et leur traitement administratif.
+                        Faciliter la gestion des campagnes
+                        et le traitement administratif
+                        des dossiers.
                     </p>
 
                 </article>
@@ -154,45 +142,74 @@
     </section>
 
 
-    <!-- FONCTIONNEMENT -->
-    <section class="information-section">
+    <!-- Fonctionnement des espaces personnels -->
 
-        <div class="container information-content">
+    <section class="content-section">
 
-            <div>
+        <div class="ds-container editorial-layout">
 
-                <span class="section-label">FONCTIONNEMENT</span>
+            <h2>Comment fonctionne la plateforme ?</h2>
 
-                <h2>Comment fonctionne la plateforme ?</h2>
+            <div class="editorial-content">
+
+                <h3>L'espace candidat</h3>
 
                 <p>
-                    Le candidat pourra créer un compte, accéder
-                    à son espace personnel, compléter son formulaire,
-                    déposer les pièces justificatives et suivre
-                    l'évolution de son dossier.
+                    Le parcours prévu permet au candidat
+                    de créer un compte, de compléter son dossier,
+                    de transmettre ses pièces justificatives
+                    et de suivre sa préinscription.
                 </p>
 
+                <br>
+
+                <h3>L'espace administrateur</h3>
+
                 <p>
-                    Les administrateurs disposent d'un espace sécurisé
-                    pour consulter les dossiers et effectuer
-                    leur traitement.
+                    Un espace réservé aux utilisateurs autorisés
+                    est prévu pour gérer les campagnes,
+                    les formations et les dossiers.
                 </p>
 
             </div>
 
-            <div class="information-links">
+        </div>
 
-                <a th:href="@{/formations}">
-                    Consulter les formations →
-                </a>
+    </section>
 
-                <a th:href="@{/conditions}">
-                    Découvrir les conditions →
-                </a>
 
-                <a th:href="@{/faq}">
-                    Consulter la FAQ →
-                </a>
+    <!-- Transparence sur la nature du projet -->
+
+    <section class="content-section section-muted">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Un projet pédagogique</h2>
+
+            <div class="editorial-content">
+
+                <p>
+                    Cette application est développée dans
+                    un cadre pédagogique. Elle ne constitue
+                    pas le portail officiel de préinscription
+                    de l'Université de Yaoundé I.
+                </p>
+
+                <div class="content-links">
+
+                    <a th:href="@{/formations}">
+                        Découvrir les formations
+                    </a>
+
+                    <a th:href="@{/conditions}">
+                        Consulter les conditions
+                    </a>
+
+                    <a th:href="@{/faq}">
+                        Questions fréquentes
+                    </a>
+
+                </div>
 
             </div>
 
@@ -202,32 +219,9 @@
 
 </main>
 
+<!-- Pied de page commun -->
 
-<!-- FOOTER -->
-<footer class="footer">
-
-    <div class="container footer-content">
-
-        <div class="footer-brand">
-            <strong>FACULTÉ DES SCIENCES</strong>
-            <p>Université de Yaoundé I</p>
-        </div>
-
-        <div class="footer-links">
-            <a th:href="@{/}">Accueil</a>
-            <a th:href="@{/conditions}">Conditions</a>
-            <a th:href="@{/faq}">FAQ</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>
-            © 2026 - Projet pédagogique de préinscription.
-            Tous droits réservés.
-        </p>
-    </div>
-
+<footer th:replace="~{fragments/pied-de-page-public :: piedDePage}">
 </footer>
 
 </body>
