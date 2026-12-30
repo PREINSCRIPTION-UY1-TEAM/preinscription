@@ -24,6 +24,11 @@
     --transition: all 0.3s ease;
 
     --rayon: 16px;
+
+    /* Dimensions générales */
+    --largeur-contenu: 1500px;
+    --largeur-ecran: 96%;
+    --largeur-mobile: 94%;
 }
 
 * {
@@ -49,8 +54,8 @@ a {
 }
 
 .container {
-    width: min(1150px, 90%);
-    margin: 0 auto;
+    width: min(var(--largeur-contenu), var(--largeur-ecran));
+    margin-inline: auto;
 }
 
 
@@ -847,7 +852,7 @@ a {
 @media (max-width: 700px) {
 
     .container {
-        width: 92%;
+        width: var(--largeur-mobile);
     }
 
     /* Barre supérieure */
