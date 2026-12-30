@@ -1,18 +1,42 @@
 # Conception et Donnees - Squad E (Sprint 1)
 
-## 1. Entites et attributs (etat constate)
-- Utilisateur (entity/Utilisateur.java) : id (Long), nom (String), prenom (String), email (String, contrainte UNIQUE uk_utilisateurs_email), motDePasse (String, BCrypt), telephone (String), role (Role : CANDIDAT, ADMIN), actif (boolean), dateCreation (LocalDateTime).
-- DossierPreinscription (entity/DossierPreinscription.java) : present dans src/main/java ; attributs detailles a verifier dans le fichier source.
-- Document (entity/Document.java) : lie a TypeDocument et StatutDocument ; attributs detailles a verifier dans le fichier source.
+## 1. Entites et attributs reels (constates dans src/main/java)
 
-## 2. Relations et cardinalites prevues
-- Utilisateur (1,1) -- (0,N) DossierPreinscription : soumet / rattache (a confirmer avec B3).
-- DossierPreinscription (1,1) -- (0,N) Document : contient (a confirmer avec C1).
-- Utilisateur (N,1) -- (1,1) Role : enumere le role.
-- Document (N,1) -- (1,1) TypeDocument / StatutDocument : enumere le type et le statut.
-- Cibles Sprint 2/3 (non encore presentes dans src/) : Campagne, Formation (B1/B2), Paiement (C2).
+### Utilisateur (table : utilisateurs)
+- id : Long (PK, AUTO_INCREMENT)
+- nom : String (NOT NULL, length 100)
+- prenom : String (NOT NULL, length 100)
+- email : String (NOT NULL, length 254, contrainte UNIQUE uk_utilisateurs_email)
+- motDePasse : String (NOT NULL, length 255, hache BCrypt)
+- telephone : String (NOT NULL, length 20)
+- role : Role ENUM STRING (NOT NULL, length 20, defaut CANDIDAT)
+- actif : boolean (NOT NULL, defaut true)
+- dateCreation : LocalDateTime (NOT NULL, updatable = false)
 
-## 3. Diagrammes prevus dans la repartition (E1)
-- Cas d'utilisation : a deposer dans docs/diagrammes/ (Candidat, Administrateur).
-- Classes / MCD-MLD : base posee ci-dessus ; schema relationnel complet a completer des fusion de B1-B3 et C2.
-- Sequence : inscription/authentification (A1/A2) et depot de document (C1) a ajouter dans docs/diagrammes/.
+### DossierPreinscription (table : dossiers_preinscription)
+- id : Long (PK, AUTO_INCREMENT)
+- Note d'audit : entite pivot minimaliste en Sprint 1 ; les attributs metier et la FK vers utilisateurs seront ajoutes par les taches B1/B2/B3.
+
+### Document (table : documents)
+- id : Long (PK, AUTO_INCREMENT)
+- dossier : DossierPreinscription (ManyToOne LAZY, NOT NULL, FK dossier_id)
+- type : TypeDocument ENUM STRING (NOT NULL, length 30) : ACTE_NAISSANCE, DIPLOME, RELEVE_NOTES, PHOTO_IDENTITE, AUTRE
+- nomOriginal : String (NOT NULL, length 255)
+- cheminStockage : String (NOT NULL, length 500, genere via UUID dans documents/)
+- typeMime : String (NOT NULL, length 100 ; autorises : application/pdf, image/jpeg, image/png)
+- taille : Long (NOT NULL ; max 10 Mo via DocumentService.TAILLE_MAX_DOCUMENT)
+- dateDepot : LocalDateTime (NOT NULL, updatable = false)
+- statut : StatutDocument ENUM STRING (NOT NULL, length 20, defaut EN_ATTENTE) : EN_ATTENTE, VALIDE, REJETE
+
+## 2. Relations et cardinalites
+- Implementee dans le code : DossierPreinscription (1,1) -- (0,N) Document (ManyToOne obligatoire via dossier_id).
+- Prevues (non encore codees dans DossierPreinscription) :
+  - Utilisateur (1,1) -- (0,N) DossierPreinscription
+  - Cibles Sprints suivants : Campagne, Formation (B1/B2), Paiement (C2).
+
+## 3. Regles metier verifiees dans les services
+- UtilisateurService (A1) : normalisation de l'email, verification d'unicite, controle de confirmation et limite BCrypt, hachage via PasswordEncoder.
+- DocumentService (C1) : controle strict du dossier_id, filtrage MIME (pdf, jpeg, png), taille maximale 10 Mo, generation automatique du cheminStockage.
+
+## 4. Diagrammes prevus dans la repartition (E1)
+- Diagramme de classes reel : docs/diagrammes/classes-sprint-1.md
