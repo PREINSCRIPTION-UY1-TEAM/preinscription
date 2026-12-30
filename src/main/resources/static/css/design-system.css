@@ -1,0 +1,600 @@
+
+/* ==========================================================
+   DESIGN SYSTEM — PLATEFORME DE PREINSCRIPTION
+   Faculté des Sciences - Université de Yaoundé I
+   ========================================================== */
+
+
+/* 01. Identité graphique commune */
+
+:root {
+
+    /* Couleurs principales */
+    --color-primary: #0055b8;
+    --color-primary-hover: #004394;
+    --color-primary-light: #edf4fc;
+
+    /* Couleurs neutres */
+    --color-white: #ffffff;
+    --color-background: #f5f5f7;
+    --color-text: #1d1d1f;
+    --color-text-secondary: #6e6e73;
+    --color-border: #d2d2d7;
+    --color-divider: #e5e5e7;
+
+    /* Couleurs des états fonctionnels */
+    --color-success: #18794e;
+    --color-success-light: #edf7f1;
+
+    --color-warning: #946200;
+    --color-warning-light: #fff7e5;
+
+    --color-danger: #b42318;
+    --color-danger-light: #fdf0ef;
+
+    --color-info: #0055b8;
+    --color-info-light: #edf4fc;
+
+    /* Polices natives : aucune dépendance externe */
+    --font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, Helvetica, Arial,
+                   sans-serif;
+
+    /* Tailles typographiques */
+    --font-xs: 12px;
+    --font-sm: 14px;
+    --font-base: 16px;
+    --font-md: 18px;
+    --font-lg: 24px;
+    --font-xl: 32px;
+    --font-2xl: 48px;
+
+    /* Espacements cohérents */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    /* Bordures et angles */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+
+    /* Dimensions générales */
+    --container-width: 1280px;
+    --container-padding: 32px;
+    --header-height: 64px;
+    --sidebar-width: 240px;
+
+    /* Durées des animations */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 450ms;
+
+    --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+
+/* 02. Réinitialisation des styles du navigateur */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    line-height: 1.6;
+
+    color: var(--color-text);
+    background: var(--color-white);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 03. Typographie */
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 56px);
+}
+
+h2 {
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+h3 {
+    font-size: var(--font-lg);
+}
+
+h4 {
+    font-size: var(--font-md);
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.text-small {
+    font-size: var(--font-sm);
+}
+
+.text-center {
+    text-align: center;
+}
+
+
+/* 04. Conteneurs et organisation du contenu */
+
+.ds-container {
+    width: 100%;
+    max-width: var(--container-width);
+
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.ds-section {
+    padding-block: var(--space-8);
+}
+
+.ds-surface {
+    background: var(--color-background);
+}
+
+.ds-divider {
+    height: 1px;
+    border: 0;
+    margin-block: var(--space-5);
+    background: var(--color-divider);
+}
+
+.ds-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.ds-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+
+/* 05. Boutons communs */
+
+.ds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 10px 22px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color var(--duration-fast),
+        border-color var(--duration-fast),
+        color var(--duration-fast);
+}
+
+.ds-button:hover {
+    text-decoration: none;
+}
+
+/* Action principale */
+
+.ds-button-primary {
+    color: var(--color-white);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.ds-button-primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+/* Action secondaire */
+
+.ds-button-secondary {
+    color: var(--color-primary);
+    background: transparent;
+    border-color: var(--color-border);
+}
+
+.ds-button-secondary:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+/* Action destructive */
+
+.ds-button-danger {
+    color: var(--color-white);
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.ds-button-danger:hover {
+    background: #941d14;
+}
+
+/* Bouton occupant toute la largeur disponible */
+
+.ds-button-full {
+    width: 100%;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* 06. Formulaires */
+
+.ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.ds-label {
+    font-size: var(--font-sm);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.ds-input,
+.ds-select,
+.ds-textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 11px 14px;
+
+    color: var(--color-text);
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-base);
+
+    transition:
+        border-color var(--duration-fast),
+        box-shadow var(--duration-fast);
+}
+
+.ds-input::placeholder,
+.ds-textarea::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.ds-input:hover,
+.ds-select:hover,
+.ds-textarea:hover {
+    border-color: #a1a1a6;
+}
+
+/* Mise en évidence du champ sélectionné */
+
+.ds-input:focus,
+.ds-select:focus,
+.ds-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 85, 184, 0.14);
+}
+
+.ds-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Champ contenant une erreur */
+
+.ds-input[aria-invalid="true"],
+.ds-select[aria-invalid="true"],
+.ds-textarea[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.ds-field-error {
+    color: var(--color-danger);
+    font-size: var(--font-sm);
+}
+
+.ds-field-help {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.ds-input:disabled,
+.ds-select:disabled,
+.ds-textarea:disabled {
+    background: var(--color-background);
+    cursor: not-allowed;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-primary);
+}
+
+
+/* 07. Messages fonctionnels */
+
+.ds-message {
+    padding: var(--space-4);
+
+    border-left: 3px solid currentColor;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.ds-message-success {
+    color: var(--color-success);
+    background: var(--color-success-light);
+}
+
+.ds-message-warning {
+    color: var(--color-warning);
+    background: var(--color-warning-light);
+}
+
+.ds-message-danger {
+    color: var(--color-danger);
+    background: var(--color-danger-light);
+}
+
+.ds-message-info {
+    color: var(--color-info);
+    background: var(--color-info-light);
+}
+
+
+/* 08. États des dossiers et des opérations */
+
+.ds-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    font-size: var(--font-sm);
+    font-weight: 500;
+}
+
+/* Indicateur visuel accompagné d'un libellé */
+
+.ds-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ds-status-success {
+    color: var(--color-success);
+}
+
+.ds-status-warning {
+    color: var(--color-warning);
+}
+
+.ds-status-danger {
+    color: var(--color-danger);
+}
+
+.ds-status-info {
+    color: var(--color-info);
+}
+
+.ds-status-neutral {
+    color: var(--color-text-secondary);
+}
+
+
+/* 09. Tableaux administratifs */
+
+.ds-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-sm);
+    text-align: left;
+}
+
+.ds-table th,
+.ds-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--color-divider);
+    vertical-align: middle;
+}
+
+.ds-table th {
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.ds-table tbody tr:hover {
+    background: #fafafa;
+}
+
+
+/* 10. Accessibilité et navigation au clavier */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.ds-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 1000;
+
+    padding: 12px 18px;
+    color: var(--color-white);
+    background: var(--color-primary);
+}
+
+.ds-skip-link:focus {
+    top: 16px;
+}
+
+.ds-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* 11. Adaptation aux petits écrans */
+
+@media (max-width: 768px) {
+
+    :root {
+        --container-padding: 20px;
+        --header-height: 60px;
+    }
+
+    .ds-section {
+        padding-block: var(--space-7);
+    }
+
+    .ds-table th,
+    .ds-table td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    :root {
+        --container-padding: 16px;
+    }
+
+    .ds-section {
+        padding-block: var(--space-6);
+    }
+
+    .ds-button {
+        min-height: 46px;
+    }
+}
+
+
+/* 12. Respect des préférences d'animation */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
