@@ -40,3 +40,17 @@
 
 ## 4. Diagrammes prevus dans la repartition (E1)
 - Diagramme de classes reel : docs/diagrammes/classes-sprint-1.md
+
+### Formation (table : formations) - B2 (PR #11)
+
+- id : Long (PK, AUTO_INCREMENT)
+
+- code : String (NOT NULL, length 20, contrainte UNIQUE uk_formations_code)
+
+- nom : String (NOT NULL, length 100)
+
+- niveau : String (NOT NULL, length 50)
+
+- actif : boolean (NOT NULL, defaut true)
+
+- dateCreation : LocalDateTime (NOT NULL, updatable = false)

@@ -26,6 +26,14 @@ classDiagram
     +LocalDateTime dateDepot
     +StatutDocument statut
   }
+  class Formation {
+    +Long id
+    +String code
+    +String nom
+    +String niveau
+    +boolean actif
+    +LocalDateTime dateCreation
+  }
   class TypeDocument {
     <<enumeration>>
     ACTE_NAISSANCE
@@ -44,4 +52,5 @@ classDiagram
   Document --> TypeDocument : type
   Document --> StatutDocument : statut
   Utilisateur "1" ..> "0..*" DossierPreinscription : prevu (Sprint 2)
+  Formation "1" ..> "0..*" DossierPreinscription : prevu (Sprint 2)
 ```
