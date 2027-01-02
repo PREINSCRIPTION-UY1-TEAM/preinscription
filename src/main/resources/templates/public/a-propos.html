@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>À propos | Faculté des Sciences</title>
+
+    <meta name="description"
+          content="Découvrez la plateforme pédagogique de préinscription de la Faculté des Sciences.">
+
+    <link rel="stylesheet" th:href="@{/css/design-system.css}">
+    <link rel="stylesheet" th:href="@{/css/accueil.css}">
+    <link rel="stylesheet" th:href="@{/css/pages-publiques.css}">
+
+    <script th:src="@{/js/navigation.js}" defer></script>
+</head>
+
+<body class="public-content-page">
+
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
+
+<!-- Navigation commune -->
+
+<header th:replace="~{fragments/navigation-publique :: navigation('a-propos')}">
+</header>
+
+<main id="contenu-principal">
+
+    <!-- Présentation générale de la plateforme -->
+
+    <section class="page-intro">
+
+        <div class="ds-container">
+
+            <h1>À propos de la plateforme</h1>
+
+            <p>
+                Une plateforme pédagogique conçue pour faciliter
+                la préinscription à la Faculté des Sciences
+                de l'Université de Yaoundé I.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Objectif principal -->
+
+    <section class="content-section">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Notre objectif</h2>
+
+            <div class="editorial-content">
+
+                <p>
+                    La préparation d'une préinscription nécessite
+                    de réunir plusieurs informations, de choisir
+                    une formation et de constituer un dossier.
+                </p>
+
+                <p>
+                    Cette plateforme a pour objectif de réunir
+                    ces démarches dans un espace numérique
+                    accessible aux candidats.
+                </p>
+
+                <p>
+                    Elle vise également à faciliter l'organisation
+                    et le traitement administratif des dossiers
+                    de préinscription.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Les trois missions du projet -->
+
+    <section class="content-section section-muted">
+
+        <div class="ds-container">
+
+            <h2>Nos missions</h2>
+
+            <p>
+                Accompagner les candidats tout au long
+                de leur démarche.
+            </p>
+
+            <div class="mission-list">
+
+                <article class="mission-item">
+
+                    <h3>Informer</h3>
+
+                    <p>
+                        Mettre à disposition les informations
+                        relatives aux formations et aux conditions
+                        de préinscription.
+                    </p>
+
+                </article>
+
+                <article class="mission-item">
+
+                    <h3>Accompagner</h3>
+
+                    <p>
+                        Guider les candidats dans la préparation,
+                        la constitution et le suivi de leur dossier.
+                    </p>
+
+                </article>
+
+                <article class="mission-item">
+
+                    <h3>Organiser</h3>
+
+                    <p>
+                        Faciliter la gestion des campagnes
+                        et le traitement administratif
+                        des dossiers.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Fonctionnement des espaces personnels -->
+
+    <section class="content-section">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Comment fonctionne la plateforme ?</h2>
+
+            <div class="editorial-content">
+
+                <h3>L'espace candidat</h3>
+
+                <p>
+                    Le parcours prévu permet au candidat
+                    de créer un compte, de compléter son dossier,
+                    de transmettre ses pièces justificatives
+                    et de suivre sa préinscription.
+                </p>
+
+                <br>
+
+                <h3>L'espace administrateur</h3>
+
+                <p>
+                    Un espace réservé aux utilisateurs autorisés
+                    est prévu pour gérer les campagnes,
+                    les formations et les dossiers.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Transparence sur la nature du projet -->
+
+    <section class="content-section section-muted">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Un projet pédagogique</h2>
+
+            <div class="editorial-content">
+
+                <p>
+                    Cette application est développée dans
+                    un cadre pédagogique. Elle ne constitue
+                    pas le portail officiel de préinscription
+                    de l'Université de Yaoundé I.
+                </p>
+
+                <div class="content-links">
+
+                    <a th:href="@{/formations}">
+                        Découvrir les formations
+                    </a>
+
+                    <a th:href="@{/conditions}">
+                        Consulter les conditions
+                    </a>
+
+                    <a th:href="@{/faq}">
+                        Questions fréquentes
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Pied de page commun -->
+
+<footer th:replace="~{fragments/pied-de-page-public :: piedDePage}">
+</footer>
+
+</body>
+</html>

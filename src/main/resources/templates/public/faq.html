@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Questions fréquentes | Faculté des Sciences</title>
+
+    <meta name="description"
+          content="Retrouvez les réponses aux questions fréquentes concernant la préinscription.">
+
+    <link rel="stylesheet" th:href="@{/css/design-system.css}">
+    <link rel="stylesheet" th:href="@{/css/accueil.css}">
+    <link rel="stylesheet" th:href="@{/css/pages-publiques.css}">
+
+    <script th:src="@{/js/navigation.js}" defer></script>
+</head>
+
+<body class="public-content-page">
+
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
+
+<header th:replace="~{fragments/navigation-publique :: navigation('faq')}">
+</header>
+
+<main id="contenu-principal">
+
+    <!-- Présentation de la FAQ -->
+
+    <section class="page-intro">
+
+        <div class="ds-container">
+
+            <h1>Questions fréquentes</h1>
+
+            <p>
+                Retrouvez les réponses aux questions essentielles
+                concernant votre compte, votre dossier
+                et votre démarche de préinscription.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Questions regroupées par catégorie -->
+
+    <section class="content-section">
+
+        <div class="ds-container faq-layout">
+
+            <!-- Navigation interne entre les catégories -->
+
+            <aside class="faq-index">
+
+                <nav aria-label="Catégories de questions">
+
+                    <h3>Sommaire</h3>
+
+                    <a href="#compte">
+                        Compte et accès
+                    </a>
+
+                    <a href="#preinscription">
+                        Préinscription et dossier
+                    </a>
+
+                    <a href="#suivi">
+                        Suivi et décisions
+                    </a>
+
+                </nav>
+
+            </aside>
+
+
+            <div>
+
+                <!-- 01. Gestion du compte -->
+
+                <section id="compte" class="faq-group">
+
+                    <h2>Compte et accès</h2>
+
+                    <!-- Les balises details permettent
+                         une ouverture native sans JavaScript. -->
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment créer un compte candidat ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Accédez à la page d'inscription,
+                                renseignez les informations
+                                demandées puis validez
+                                la création de votre compte.
+                            </p>
+
+                            <div class="content-links">
+
+                                <a th:href="@{/inscription}">
+                                    Créer un compte
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment accéder à mon espace personnel ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Accédez à la page de connexion
+                                et saisissez votre adresse e-mail
+                                ainsi que votre mot de passe.
+                            </p>
+
+                            <div class="content-links">
+
+                                <a th:href="@{/connexion}">
+                                    Se connecter
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+
+                <!-- 02. Constitution du dossier -->
+
+                <section id="preinscription" class="faq-group">
+
+                    <h2>Préinscription et dossier</h2>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment effectuer ma préinscription ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Le parcours prévu consiste
+                                à accéder à son espace candidat,
+                                compléter son dossier et suivre
+                                les étapes de préinscription.
+                            </p>
+
+                            <div class="content-links">
+
+                                <a th:href="@{/conditions}">
+                                    Consulter les étapes
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment choisir une formation ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Consultez les formations
+                                disponibles pour la campagne
+                                concernée avant de sélectionner
+                                votre parcours académique.
+                            </p>
+
+                            <div class="content-links">
+
+                                <a th:href="@{/formations}">
+                                    Consulter les formations
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment transmettre mes documents ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Le dépôt des pièces justificatives
+                                est prévu depuis l'espace candidat.
+                                Les documents transmis devront
+                                respecter les instructions
+                                de la campagne.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment transmettre ma preuve de paiement ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Lorsqu'un paiement est requis,
+                                sa preuve devra être transmise
+                                dans la rubrique prévue à cet effet,
+                                conformément aux instructions
+                                de la campagne.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment soumettre mon dossier ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Vérifiez les informations
+                                renseignées et les documents
+                                transmis avant d'utiliser
+                                la fonctionnalité de soumission
+                                prévue dans votre espace candidat.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+
+                <!-- 03. Traitement administratif -->
+
+                <section id="suivi" class="faq-group">
+
+                    <h2>Suivi et décisions</h2>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment suivre l'état de mon dossier ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Le suivi est prévu depuis
+                                l'espace candidat, où seront
+                                présentées les informations
+                                relatives au traitement du dossier.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Comment connaître la décision administrative ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Les décisions relatives
+                                au dossier seront consultables
+                                depuis l'espace personnel
+                                lorsqu'elles seront disponibles.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Que faire si mon dossier est rejeté ?
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Consultez le motif de rejet
+                                communiqué et prenez connaissance
+                                des éventuelles instructions
+                                complémentaires.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Accès aux pages utiles -->
+
+    <section class="content-section section-muted">
+
+        <div class="ds-container editorial-layout">
+
+            <h2>Commencer sa démarche</h2>
+
+            <div class="editorial-content">
+
+                <p>
+                    Créez votre compte ou connectez-vous
+                    pour accéder à votre espace personnel.
+                </p>
+
+                <div class="content-actions">
+
+                    <a th:href="@{/inscription}"
+                       class="ds-button ds-button-primary">
+                        Créer un compte
+                    </a>
+
+                    <a th:href="@{/connexion}">
+                        Se connecter
+                    </a>
+
+                    <a th:href="@{/conditions}">
+                        Consulter les conditions
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/pied-de-page-public :: piedDePage}">
+</footer>
+
+</body>
+</html>

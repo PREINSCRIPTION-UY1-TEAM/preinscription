@@ -1,0 +1,351 @@
+
+/* ==========================================================
+   AUTHENTIFICATION — FACULTÉ DES SCIENCES
+   Connexion et création de compte
+   ========================================================== */
+
+
+/* 01. Structure générale */
+
+body.auth-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--color-white);
+}
+
+
+/* 02. En-tête institutionnel */
+
+.auth-header {
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.auth-header-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.auth-brand:hover {
+    text-decoration: none;
+}
+
+.auth-brand strong {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.auth-brand span {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.auth-home-link {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+
+/* 03. Organisation du contenu */
+
+.auth-main {
+    flex: 1;
+    width: 100%;
+    padding: 72px 24px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+}
+
+.auth-container-register {
+    max-width: 540px;
+}
+
+.auth-heading {
+    margin-bottom: 32px;
+}
+
+.auth-heading h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+}
+
+.auth-heading p {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+
+/* 04. Formulaires */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.auth-form .ds-field {
+    min-width: 0;
+}
+
+.auth-form .ds-input {
+    min-height: 50px;
+}
+
+.auth-form .ds-label {
+    font-weight: 500;
+}
+
+.auth-submit {
+    min-height: 48px;
+    margin-top: 4px;
+}
+
+.auth-required-note {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* 05. Visibilité du mot de passe */
+
+.password-wrapper {
+    position: relative;
+}
+
+/* Réserve suffisamment de place pour l'icône. */
+
+.password-wrapper .ds-input {
+    padding-right: 56px;
+}
+
+/* Bouton discret intégré au champ de saisie. */
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+
+    color: var(--color-text-secondary);
+    cursor: pointer;
+
+    transition:
+        color var(--duration-fast),
+        background-color var(--duration-fast);
+}
+
+/* Dimensions constantes de l'icône SVG. */
+
+.password-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+/* Retour visuel lors du survol. */
+
+.password-toggle:hover {
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+/* Indique que le mot de passe est visible. */
+
+.password-toggle[aria-pressed="true"] {
+    color: var(--color-primary);
+}
+
+/* Navigation accessible au clavier. */
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+/* Évite le double bouton de visibilité dans Edge. */
+
+.password-wrapper input::-ms-reveal {
+    display: none;
+}
+
+
+/* 06. Messages et erreurs */
+
+.auth-message {
+    margin-bottom: 24px;
+}
+
+.ds-field-error {
+    overflow-wrap: anywhere;
+}
+
+.ds-field-error:empty {
+    display: none;
+}
+
+
+/* 07. Liens complémentaires */
+
+.auth-alternative {
+    margin-top: 32px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-divider);
+
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.auth-alternative a {
+    font-weight: 500;
+}
+
+.auth-legal {
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+.auth-legal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* 08. Pied de page */
+
+.auth-footer {
+    padding: 24px 0;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-divider);
+}
+
+.auth-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.auth-footer p,
+.auth-footer a {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.auth-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+
+/* 09. Animation légère à l'arrivée */
+
+.auth-container {
+    animation: auth-appear 350ms var(--ease-standard) both;
+}
+
+@keyframes auth-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 10. Adaptation aux téléphones */
+
+@media (max-width: 600px) {
+
+    .auth-header-inner {
+        min-height: 64px;
+        gap: 12px;
+    }
+
+    .auth-brand strong {
+        font-size: 14px;
+    }
+
+    .auth-brand span {
+        font-size: 11px;
+    }
+
+    .auth-home-link {
+        font-size: 12px;
+    }
+
+    .auth-main {
+        padding: 40px 20px 48px;
+    }
+
+    .auth-heading {
+        margin-bottom: 28px;
+    }
+
+    .auth-form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .auth-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* 11. Respect des préférences d'accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-container {
+        animation: none;
+    }
+}

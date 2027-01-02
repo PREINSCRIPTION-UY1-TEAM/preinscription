@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | Faculté des Sciences - UY1</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/design-system.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/auth.css}">
+
+    <script th:src="@{/js/auth.js}" defer></script>
+
+</head>
+
+<body class="auth-page">
+
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
+
+<!-- En-tête partagé -->
+
+<header th:replace="~{fragments/auth-layout :: entete}">
+</header>
+
+<main id="contenu-principal" class="auth-main">
+
+    <div class="auth-container">
+
+        <!-- Présentation du formulaire -->
+
+        <div class="auth-heading">
+
+            <h1>Connexion</h1>
+
+            <p>
+                Connectez-vous pour accéder à votre espace personnel
+                et retrouver vos démarches de préinscription.
+            </p>
+
+        </div>
+
+
+        <!-- Confirmation après la création d'un compte -->
+
+        <div class="ds-message ds-message-success auth-message"
+             th:if="${param.inscription}"
+             role="status">
+
+            Votre compte a été créé avec succès.
+            Vous pouvez maintenant vous connecter.
+
+        </div>
+
+
+        <!-- Erreur retournée par l'authentification -->
+
+        <div class="ds-message ds-message-danger auth-message"
+             th:if="${param.error}"
+             role="alert">
+
+            Adresse e-mail ou mot de passe incorrect.
+
+        </div>
+
+
+        <!-- Formulaire relié au contrôleur existant -->
+        <!-- Thymeleaf ajoute automatiquement le jeton CSRF -->
+
+        <form class="auth-form"
+              th:action="@{/connexion-form}"
+              method="post">
+
+            <div class="ds-field">
+
+                <label class="ds-label" for="email">
+                    Adresse e-mail
+                </label>
+
+                <input class="ds-input"
+                       type="email"
+                       id="email"
+                       name="username"
+                       placeholder="nom@exemple.com"
+                       autocomplete="username"
+                       maxlength="254"
+                       required>
+
+            </div>
+
+
+            <div class="ds-field">
+
+                <label class="ds-label" for="motDePasse">
+                    Mot de passe
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input class="ds-input"
+                           type="password"
+                           id="motDePasse"
+                           name="password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button class="password-toggle"
+                            type="button"
+                            data-password-toggle="motDePasse"
+                            aria-controls="motDePasse"
+                            aria-pressed="false"
+                            hidden>
+
+                        Afficher
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                    class="ds-button ds-button-primary
+                           ds-button-full auth-submit">
+
+                Se connecter
+
+            </button>
+
+        </form>
+
+
+        <!-- Accès à la création de compte -->
+
+        <div class="auth-alternative">
+
+            Vous n'avez pas encore de compte ?
+
+            <a th:href="@{/inscription}">
+                Créer un compte
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/auth-layout :: piedDePage}">
+</footer>
+
+</body>
+</html>

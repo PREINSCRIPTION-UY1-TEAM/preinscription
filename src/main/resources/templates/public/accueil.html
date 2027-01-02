@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Plateforme pédagogique de préinscription
+          à la Faculté des Sciences de l'Université de Yaoundé I.">
+
+    <title>Préinscription | Faculté des Sciences - UY1</title>
+
+    <!-- Système graphique commun -->
+    <link rel="stylesheet"
+          th:href="@{/css/design-system.css}">
+
+    <!-- Styles propres à l'accueil -->
+    <link rel="stylesheet"
+          th:href="@{/css/accueil.css}">
+
+    <script th:src="@{/js/navigation.js}" defer></script>
+
+</head>
+
+<body>
+
+<!-- Accès rapide pour la navigation au clavier -->
+<a href="#contenu-principal" class="ds-skip-link">
+    Aller au contenu principal
+</a>
+
+<!-- Navigation commune -->
+<header th:replace="~{fragments/navigation-publique :: navigation('accueil')}">
+</header>
+
+
+<!-- Barre académique alimentée par B1 -->
+
+<div class="academic-bar">
+
+    <span th:if="${campagneOuverte}"
+          th:text="|Année académique ${campagneActive.anneeAcademique} · Projet pédagogique|">
+    </span>
+
+    <span th:unless="${campagneOuverte}">
+        Plateforme de préinscription · Projet pédagogique
+    </span>
+
+</div>
+
+
+<main id="contenu-principal">
+
+    <!-- 01. Présentation principale -->
+
+    <section class="home-hero">
+
+        <div class="ds-container">
+
+            <div class="hero-content">
+
+                <h1>
+                    Préinscription à la<br>
+                    Faculté des Sciences.
+                </h1>
+
+                <p class="hero-description">
+                    Consultez les formations, préparez votre dossier
+                    et effectuez votre démarche de préinscription
+                    à l'Université de Yaoundé I.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a th:href="@{/inscription}"
+                       class="ds-button ds-button-primary">
+                        Créer un compte
+                    </a>
+
+                    <a th:href="@{/connexion}"
+                       class="ds-button ds-button-secondary">
+                        Se connecter
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 02. Campagne de préinscription : module B1 -->
+
+    <section class="campaign-section"
+             aria-labelledby="campaign-title">
+
+        <div class="ds-container campaign-content">
+
+            <!-- Informations affichées si une campagne est active -->
+
+            <div th:if="${campagneOuverte}">
+
+                <p class="campaign-label">
+                    Année académique
+                </p>
+
+                <p class="campaign-year"
+                   th:text="${campagneActive.anneeAcademique}">
+                </p>
+
+            </div>
+
+
+            <!-- État alternatif en l'absence de campagne active -->
+
+            <div th:unless="${campagneOuverte}">
+
+                <p class="campaign-label">
+                    Campagne de préinscription
+                </p>
+
+                <p class="campaign-year">
+                    Calendrier
+                </p>
+
+            </div>
+
+
+            <div class="campaign-information">
+
+                <h2 id="campaign-title">
+                    Calendrier des préinscriptions
+                </h2>
+
+                <!-- Campagne ouverte et valide -->
+
+                <div th:if="${campagneOuverte}"
+                     class="ds-stack">
+
+                    <span class="ds-status ds-status-success">
+                        Préinscriptions ouvertes
+                    </span>
+
+                    <p th:text="${campagneActive.libelle}">
+                    </p>
+
+                    <!-- Formatage des dates provenant de B1 -->
+
+                    <div class="ds-row">
+
+                        <div>
+
+                            <span class="text-small text-secondary">
+                                Ouverture
+                            </span>
+
+                            <p>
+
+                                <strong th:text="${#temporals.format(
+                                    campagneActive.dateDebut,
+                                    'dd/MM/yyyy'
+                                )}">
+                                </strong>
+
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <span class="text-small text-secondary">
+                                Clôture
+                            </span>
+
+                            <p>
+
+                                <strong th:text="${#temporals.format(
+                                    campagneActive.dateFin,
+                                    'dd/MM/yyyy'
+                                )}">
+                                </strong>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Consultez les conditions d'admission
+                        avant de commencer votre démarche.
+                    </p>
+
+                </div>
+
+
+                <!-- Aucune campagne actuellement ouverte -->
+
+                <div th:unless="${campagneOuverte}"
+                     class="ds-stack">
+
+                    <span class="ds-status ds-status-neutral">
+                        Aucune campagne active
+                    </span>
+
+                    <p>
+                        Aucune campagne de préinscription
+                        n'est actuellement ouverte.
+                    </p>
+
+                    <p>
+                        Vous pouvez néanmoins consulter les
+                        formations et préparer votre démarche
+                        en attendant la prochaine campagne.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 03. Présentation des étapes -->
+
+    <section class="admission-section"
+             aria-labelledby="admission-title">
+
+        <div class="ds-container admission-layout">
+
+            <div class="section-introduction">
+
+                <h2 id="admission-title">
+                    Préparer votre<br>
+                    préinscription.
+                </h2>
+
+                <p>
+                    Retrouvez les informations nécessaires
+                    pour commencer votre démarche et constituer
+                    votre dossier.
+                </p>
+
+            </div>
+
+            <ol class="admission-steps">
+
+                <li class="admission-step">
+
+                    <span class="step-number"
+                          aria-hidden="true">01</span>
+
+                    <div class="step-content">
+
+                        <h3>Choisir une formation</h3>
+
+                        <p>
+                            Découvrez les formations proposées
+                            par la Faculté des Sciences.
+                        </p>
+
+                        <a th:href="@{/formations}">
+                            Consulter les formations
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="admission-step">
+
+                    <span class="step-number"
+                          aria-hidden="true">02</span>
+
+                    <div class="step-content">
+
+                        <h3>Vérifier les conditions</h3>
+
+                        <p>
+                            Prenez connaissance des conditions
+                            d'admission et des documents nécessaires.
+                        </p>
+
+                        <a th:href="@{/conditions}">
+                            Consulter les conditions
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="admission-step">
+
+                    <span class="step-number"
+                          aria-hidden="true">03</span>
+
+                    <div class="step-content">
+
+                        <h3>Constituer votre dossier</h3>
+
+                        <p>
+                            Créez votre compte personnel pour
+                            préparer votre démarche.
+                        </p>
+
+                        <a th:href="@{/inscription}">
+                            Créer mon compte
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="admission-step">
+
+                    <span class="step-number"
+                          aria-hidden="true">04</span>
+
+                    <div class="step-content">
+
+                        <h3>Suivre votre demande</h3>
+
+                        <p>
+                            Retrouvez les informations relatives
+                            à votre dossier dans votre espace personnel.
+                        </p>
+
+                        <a th:href="@{/connexion}">
+                            Accéder à mon espace
+                        </a>
+
+                    </div>
+
+                </li>
+
+            </ol>
+
+        </div>
+
+    </section>
+
+
+    <!-- 04. Formations disponibles : module B2 -->
+
+    <section class="study-section"
+             aria-labelledby="study-title">
+
+        <div class="ds-container study-layout">
+
+            <div class="study-introduction">
+
+                <h2 id="study-title">
+                    Étudier les sciences.
+                </h2>
+
+                <p>
+                    Découvrez les disciplines scientifiques
+                    et choisissez une formation correspondant
+                    à votre parcours académique.
+                </p>
+
+                <a th:href="@{/formations}"
+                   class="ds-button ds-button-primary">
+                    Explorer les formations
+                </a>
+
+            </div>
+
+
+            <!-- Aperçu des cinq premières formations actives -->
+
+            <div th:if="${nombreFormations > 0}">
+
+                <ul class="study-list">
+
+                    <li th:each="formation : ${formationsApercu}">
+
+                        <span th:text="${formation.nom}">
+                        </span>
+
+                        <span class="text-small text-secondary"
+                              th:text="${formation.niveau}">
+                        </span>
+
+                    </li>
+
+                </ul>
+
+                <!-- Nombre total de formations actives -->
+
+                <p class="study-note"
+                   th:text="${nombreFormations == 1
+                       ? '1 formation disponible dans le catalogue.'
+                       : nombreFormations + ' formations disponibles dans le catalogue.'}">
+                </p>
+
+            </div>
+
+
+            <!-- Gestion du catalogue vide -->
+
+            <div th:if="${nombreFormations == 0}"
+                 class="ds-stack">
+
+                <h3>Catalogue des formations</h3>
+
+                <p class="text-secondary">
+                    Aucune formation n'est actuellement
+                    disponible dans le catalogue.
+                </p>
+
+                <p class="study-note">
+                    Les formations seront affichées dès leur
+                    activation par l'administration.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 05. Questions fréquentes -->
+
+    <section class="help-section"
+             aria-labelledby="help-title">
+
+        <div class="ds-container help-layout">
+
+            <div class="help-introduction">
+
+                <h2 id="help-title">
+                    Besoin d'aide ?
+                </h2>
+
+                <p>
+                    Retrouvez les réponses aux questions
+                    les plus fréquentes sur la préinscription.
+                </p>
+
+                <a th:href="@{/faq}">
+                    Consulter toutes les questions
+                </a>
+
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+
+                    <summary>
+                        Comment créer mon compte ?
+                    </summary>
+
+                    <p>
+                        Accédez à la page de création de compte
+                        et renseignez les informations demandées.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Comment choisir une formation ?
+                    </summary>
+
+                    <p>
+                        Consultez la rubrique Formations
+                        pour découvrir les parcours disponibles.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Quels documents dois-je préparer ?
+                    </summary>
+
+                    <p>
+                        Consultez la page Conditions d'admission
+                        pour connaître les informations relatives
+                        aux pièces à fournir.
+                    </p>
+
+                </details>
+
+                <details class="faq-item">
+
+                    <summary>
+                        Comment accéder à mon dossier ?
+                    </summary>
+
+                    <p>
+                        Connectez-vous à votre espace personnel
+                        à l'aide de votre adresse électronique
+                        et de votre mot de passe.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- 06. Pied de page -->
+
+<footer class="site-footer">
+
+    <div class="ds-container">
+
+        <div class="footer-content">
+
+            <div class="footer-identity">
+
+                <h2>Faculté des Sciences</h2>
+
+                <p>Université de Yaoundé I</p>
+                <p>Yaoundé, Cameroun</p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Préinscription</h3>
+
+                <a th:href="@{/formations}">
+                    Formations
+                </a>
+
+                <a th:href="@{/conditions}">
+                    Conditions d'admission
+                </a>
+
+                <a th:href="@{/inscription}">
+                    Créer un compte
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Informations</h3>
+
+                <a th:href="@{/a-propos}">
+                    À propos
+                </a>
+
+                <a th:href="@{/faq}">
+                    Questions fréquentes
+                </a>
+
+                <a th:href="@{/connexion}">
+                    Espace personnel
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © Projet pédagogique de préinscription.
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

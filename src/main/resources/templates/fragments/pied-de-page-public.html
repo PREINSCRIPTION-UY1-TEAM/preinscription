@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<!-- Pied de page partagé entre les interfaces publiques. -->
+
+<footer class="public-shared-footer"
+        th:fragment="piedDePage">
+
+    <div class="ds-container">
+
+        <div class="shared-footer-main">
+
+            <div class="shared-footer-brand">
+
+                <strong>Faculté des Sciences</strong>
+
+                <p>Université de Yaoundé I</p>
+
+            </div>
+
+            <nav class="shared-footer-nav"
+                 aria-label="Navigation de pied de page">
+
+                <a th:href="@{/}">Accueil</a>
+
+                <a th:href="@{/a-propos}">À propos</a>
+
+                <a th:href="@{/formations}">Formations</a>
+
+                <a th:href="@{/conditions}">Conditions</a>
+
+                <a th:href="@{/faq}">FAQ</a>
+
+            </nav>
+
+        </div>
+
+        <div class="shared-footer-bottom">
+
+            <p>
+                © 2026–2027 · Projet pédagogique de préinscription
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
