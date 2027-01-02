@@ -15,11 +15,11 @@
 
     <title>Préinscription | Faculté des Sciences - UY1</title>
 
-    <!-- Nouveau système graphique -->
+    <!-- Système graphique commun -->
     <link rel="stylesheet"
           th:href="@{/css/design-system.css}">
 
-    <!-- Styles propres à la page d'accueil -->
+    <!-- Styles propres à l'accueil -->
     <link rel="stylesheet"
           th:href="@{/css/accueil.css}">
 
@@ -29,7 +29,7 @@
 
 <body>
 
-<!-- Accès rapide au contenu pour la navigation au clavier -->
+<!-- Accès rapide pour la navigation au clavier -->
 <a href="#contenu-principal" class="ds-skip-link">
     Aller au contenu principal
 </a>
@@ -38,10 +38,21 @@
 <header th:replace="~{fragments/navigation-publique :: navigation('accueil')}">
 </header>
 
-<!-- Identification du contexte pédagogique -->
+
+<!-- Barre académique alimentée par B1 -->
+
 <div class="academic-bar">
-    Année académique 2026–2027 · Projet pédagogique
+
+    <span th:if="${campagneOuverte}"
+          th:text="|Année académique ${campagneActive.anneeAcademique} · Projet pédagogique|">
+    </span>
+
+    <span th:unless="${campagneOuverte}">
+        Plateforme de préinscription · Projet pédagogique
+    </span>
+
 </div>
+
 
 <main id="contenu-principal">
 
@@ -85,25 +96,42 @@
     </section>
 
 
-    <!-- 02. Informations académiques -->
-    <!-- Cette section sera connectée au module B1 -->
+    <!-- 02. Campagne de préinscription : module B1 -->
 
     <section class="campaign-section"
              aria-labelledby="campaign-title">
 
         <div class="ds-container campaign-content">
 
-            <div>
+            <!-- Informations affichées si une campagne est active -->
+
+            <div th:if="${campagneOuverte}">
 
                 <p class="campaign-label">
                     Année académique
                 </p>
 
-                <p class="campaign-year">
-                    2026 — 2027
+                <p class="campaign-year"
+                   th:text="${campagneActive.anneeAcademique}">
                 </p>
 
             </div>
+
+
+            <!-- État alternatif en l'absence de campagne active -->
+
+            <div th:unless="${campagneOuverte}">
+
+                <p class="campaign-label">
+                    Campagne de préinscription
+                </p>
+
+                <p class="campaign-year">
+                    Calendrier
+                </p>
+
+            </div>
+
 
             <div class="campaign-information">
 
@@ -111,10 +139,89 @@
                     Calendrier des préinscriptions
                 </h2>
 
-                <p>
-                    Les dates et les informations relatives
-                    à la campagne seront affichées ici.
-                </p>
+                <!-- Campagne ouverte et valide -->
+
+                <div th:if="${campagneOuverte}"
+                     class="ds-stack">
+
+                    <span class="ds-status ds-status-success">
+                        Préinscriptions ouvertes
+                    </span>
+
+                    <p th:text="${campagneActive.libelle}">
+                    </p>
+
+                    <!-- Formatage des dates provenant de B1 -->
+
+                    <div class="ds-row">
+
+                        <div>
+
+                            <span class="text-small text-secondary">
+                                Ouverture
+                            </span>
+
+                            <p>
+
+                                <strong th:text="${#temporals.format(
+                                    campagneActive.dateDebut,
+                                    'dd/MM/yyyy'
+                                )}">
+                                </strong>
+
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <span class="text-small text-secondary">
+                                Clôture
+                            </span>
+
+                            <p>
+
+                                <strong th:text="${#temporals.format(
+                                    campagneActive.dateFin,
+                                    'dd/MM/yyyy'
+                                )}">
+                                </strong>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Consultez les conditions d'admission
+                        avant de commencer votre démarche.
+                    </p>
+
+                </div>
+
+
+                <!-- Aucune campagne actuellement ouverte -->
+
+                <div th:unless="${campagneOuverte}"
+                     class="ds-stack">
+
+                    <span class="ds-status ds-status-neutral">
+                        Aucune campagne active
+                    </span>
+
+                    <p>
+                        Aucune campagne de préinscription
+                        n'est actuellement ouverte.
+                    </p>
+
+                    <p>
+                        Vous pouvez néanmoins consulter les
+                        formations et préparer votre démarche
+                        en attendant la prochaine campagne.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -202,11 +309,11 @@
 
                         <p>
                             Créez votre compte personnel pour
-                            commencer votre démarche.
+                            préparer votre démarche.
                         </p>
 
                         <a th:href="@{/inscription}">
-                            Commencer mon inscription
+                            Créer mon compte
                         </a>
 
                     </div>
@@ -242,8 +349,7 @@
     </section>
 
 
-    <!-- 04. Présentation des formations -->
-    <!-- Les exemples seront remplacés par les données de B2 -->
+    <!-- 04. Formations disponibles : module B2 -->
 
     <section class="study-section"
              aria-labelledby="study-title">
@@ -269,18 +375,52 @@
 
             </div>
 
-            <div>
+
+            <!-- Aperçu des cinq premières formations actives -->
+
+            <div th:if="${nombreFormations > 0}">
 
                 <ul class="study-list">
-                    <li>Informatique</li>
-                    <li>Mathématiques</li>
-                    <li>Physique</li>
-                    <li>Chimie</li>
-                    <li>Biologie</li>
+
+                    <li th:each="formation : ${formationsApercu}">
+
+                        <span th:text="${formation.nom}">
+                        </span>
+
+                        <span class="text-small text-secondary"
+                              th:text="${formation.niveau}">
+                        </span>
+
+                    </li>
+
                 </ul>
 
+                <!-- Nombre total de formations actives -->
+
+                <p class="study-note"
+                   th:text="${nombreFormations == 1
+                       ? '1 formation disponible dans le catalogue.'
+                       : nombreFormations + ' formations disponibles dans le catalogue.'}">
+                </p>
+
+            </div>
+
+
+            <!-- Gestion du catalogue vide -->
+
+            <div th:if="${nombreFormations == 0}"
+                 class="ds-stack">
+
+                <h3>Catalogue des formations</h3>
+
+                <p class="text-secondary">
+                    Aucune formation n'est actuellement
+                    disponible dans le catalogue.
+                </p>
+
                 <p class="study-note">
-                    Exemples de disciplines à titre indicatif.
+                    Les formations seront affichées dès leur
+                    activation par l'administration.
                 </p>
 
             </div>
@@ -337,7 +477,7 @@
 
                     <p>
                         Consultez la rubrique Formations
-                        pour découvrir les disciplines proposées.
+                        pour découvrir les parcours disponibles.
                     </p>
 
                 </details>
@@ -435,7 +575,7 @@
         </div>
 
         <div class="footer-bottom">
-            © 2026–2027 · Projet pédagogique de préinscription.
+            © Projet pédagogique de préinscription.
         </div>
 
     </div>

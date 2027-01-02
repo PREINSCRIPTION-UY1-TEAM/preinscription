@@ -3,19 +3,34 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Formations | Faculté des Sciences</title>
 
     <meta name="description"
-          content="Découvrez les parcours académiques de la Faculté des Sciences.">
+          content="Découvrez les parcours académiques
+          de la Faculté des Sciences.">
 
-    <link rel="stylesheet" th:href="@{/css/design-system.css}">
-    <link rel="stylesheet" th:href="@{/css/accueil.css}">
-    <link rel="stylesheet" th:href="@{/css/pages-publiques.css}">
+    <!-- Système graphique commun -->
+    <link rel="stylesheet"
+          th:href="@{/css/design-system.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/accueil.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/pages-publiques.css}">
+
+    <!-- Styles spécifiques au catalogue B2 -->
+    <link rel="stylesheet"
+          th:href="@{/css/catalogue.css}">
 
     <script th:src="@{/js/navigation.js}" defer></script>
+
 </head>
 
 <body class="public-content-page">
@@ -29,7 +44,7 @@
 
 <main id="contenu-principal">
 
-    <!-- Présentation du catalogue -->
+    <!-- 01. Présentation du catalogue -->
 
     <section class="page-intro">
 
@@ -47,28 +62,224 @@
     </section>
 
 
-    <!-- Emplacement réservé au catalogue dynamique B2 -->
+    <!-- 02. Catalogue dynamique alimenté par B2 -->
 
-    <section class="content-section">
+    <section class="content-section catalogue-section"
+             id="catalogue"
+             aria-labelledby="catalogue-title">
 
         <div class="ds-container">
 
             <div class="catalogue-header">
 
-                <h2>Catalogue des formations</h2>
+                <h2 id="catalogue-title">
+                    Catalogue des formations
+                </h2>
+
+                <!-- Nombre total de formations actives -->
+
+                <span class="catalogue-total"
+                      th:text="${nombreFormations == 1
+                      ? '1 formation disponible'
+                      : nombreFormations + ' formations disponibles'}">
+                </span>
 
             </div>
 
-            <!-- État provisoire avant l'intégration du service B2 -->
 
-            <div class="catalogue-empty">
+            <!-- Recherche disponible si le catalogue contient
+                 au moins une formation active -->
 
-                <h3>Catalogue en préparation</h3>
+            <form th:if="${nombreFormations > 0}"
+                  th:action="@{/formations}"
+                  method="get"
+                  class="catalogue-filters"
+                  role="search"
+                  aria-label="Rechercher une formation">
+
+                <div class="catalogue-fields">
+
+                    <!-- Recherche par nom ou code -->
+
+                    <div class="ds-field">
+
+                        <label for="recherche"
+                               class="ds-label">
+                            Nom ou code de la formation
+                        </label>
+
+                        <input type="search"
+                               id="recherche"
+                               name="recherche"
+                               class="ds-input"
+                               th:value="${recherche}"
+                               placeholder="Ex. Informatique"
+                               autocomplete="off">
+
+                    </div>
+
+
+                    <!-- Niveaux récupérés automatiquement
+                         depuis les formations actives -->
+
+                    <div class="ds-field">
+
+                        <label for="niveau"
+                               class="ds-label">
+                            Niveau académique
+                        </label>
+
+                        <select id="niveau"
+                                name="niveau"
+                                class="ds-input catalogue-select">
+
+                            <option value="">
+                                Tous les niveaux
+                            </option>
+
+                            <option th:each="niveau : ${niveaux}"
+                                    th:value="${niveau}"
+                                    th:text="${niveau}"
+                                    th:selected="${niveau == niveauSelectionne}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Soumission des critères au contrôleur -->
+
+                <div class="catalogue-actions">
+
+                    <button type="submit"
+                            class="ds-button ds-button-primary">
+                        Rechercher
+                    </button>
+
+                    <a th:if="${filtresActifs}"
+                       th:href="@{/formations}"
+                       class="catalogue-reset">
+                        Réinitialiser les filtres
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- Résultats de la recherche -->
+
+            <div th:if="${nombreFormations > 0}"
+                 class="catalogue-results">
+
+                <p class="catalogue-result-count"
+                   th:text="|${nombreResultats} résultat(s) sur ${nombreFormations}|">
+                </p>
+
+
+                <!-- Tableau des formations correspondantes -->
+
+                <div th:if="${nombreResultats > 0}"
+                     class="catalogue-table-wrapper">
+
+                    <table class="catalogue-table">
+
+                        <caption class="catalogue-visually-hidden">
+                            Liste des formations disponibles
+                        </caption>
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    Formation
+                                </th>
+
+                                <th scope="col">
+                                    Niveau académique
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <!-- Une ligne pour chaque formation -->
+
+                            <tr th:each="formation : ${formations}">
+
+                                <td>
+
+                                    <span class="catalogue-formation-name"
+                                          th:text="${formation.nom}">
+                                    </span>
+
+                                    <span class="catalogue-formation-code"
+                                          th:text="${formation.code}">
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="catalogue-level"
+                                          th:text="${formation.niveau}">
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Catalogue non vide, mais aucun résultat
+                     ne correspond aux critères saisis -->
+
+                <div th:if="${nombreResultats == 0}"
+                     class="catalogue-empty">
+
+                    <h3>Aucune formation trouvée</h3>
+
+                    <p>
+                        Aucune formation ne correspond
+                        à vos critères de recherche.
+                    </p>
+
+                    <a th:href="@{/formations}"
+                       class="ds-button ds-button-secondary">
+                        Afficher toutes les formations
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Aucune formation active dans la base -->
+
+            <div th:if="${nombreFormations == 0}"
+                 class="catalogue-empty">
+
+                <h3>Aucune formation disponible</h3>
 
                 <p>
-                    Les informations relatives aux formations
-                    seront disponibles ici après l'intégration
-                    du catalogue académique.
+                    Le catalogue ne contient actuellement
+                    aucune formation active.
+                </p>
+
+                <p>
+                    Les formations seront affichées dès
+                    leur activation par l'administration.
                 </p>
 
             </div>
@@ -78,7 +289,7 @@
     </section>
 
 
-    <!-- Conseils pour le choix de formation -->
+    <!-- 03. Conseils pour le choix de formation -->
 
     <section class="content-section section-muted">
 
@@ -136,6 +347,8 @@
     </section>
 
 </main>
+
+<!-- Pied de page partagé -->
 
 <footer th:replace="~{fragments/pied-de-page-public :: piedDePage}">
 </footer>
